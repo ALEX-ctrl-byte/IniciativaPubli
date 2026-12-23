@@ -83,7 +83,8 @@
       "imagenes": [
         "img/portafolio/identidad.jpg"
       ],
-      "texto": "Logotipo, papelería y aplicaciones con una imagen coherente."
+      "texto": "Logotipo, papelería y aplicaciones con una imagen coherente.",
+      "categoria": "Marca"
     },
     {
       "titulo": "Packaging",
@@ -91,7 +92,8 @@
       "imagenes": [
         "img/portafolio/packaging.jpg"
       ],
-      "texto": "Vasos y bolsas que llevan la marca a las manos del cliente."
+      "texto": "Vasos y bolsas que llevan la marca a las manos del cliente.",
+      "categoria": "Packaging"
     },
     {
       "titulo": "Campaña en redes",
@@ -99,7 +101,8 @@
       "imagenes": [
         "img/portafolio/redes.jpg"
       ],
-      "texto": "Piezas digitales para que tu marca esté siempre visible."
+      "texto": "Piezas digitales para que tu marca esté siempre visible.",
+      "categoria": "Redes"
     }
   ],
   "clientes": [
@@ -128,5 +131,67 @@
     "hero": "img/hero.jpg",
     "logo": "img/logo.png",
     "logoPie": "img/logo-footer.png"
-  }
+  },
+  "portadas": [
+    "img/portafolio/identidad.jpg",
+    "img/portafolio/packaging.jpg"
+  ],
+  "proceso": [
+    {
+      "titulo": "Escuchamos",
+      "texto": "Conocemos tu marca, tu público y lo que quieres lograr."
+    },
+    {
+      "titulo": "Proponemos",
+      "texto": "Definimos la idea, el alcance y los plazos."
+    },
+    {
+      "titulo": "Diseñamos",
+      "texto": "Creamos las piezas y las ajustamos contigo."
+    },
+    {
+      "titulo": "Entregamos",
+      "texto": "Recibes los archivos o impresos listos para usar."
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo pido una cotización?",
+      "respuesta": "Completa el formulario de contacto o escríbenos por WhatsApp."
+    },
+    {
+      "pregunta": "¿Qué necesito para empezar?",
+      "respuesta": "Cuéntanos tu idea y comparte tu logo o referencias, si ya los tienes."
+    },
+    {
+      "pregunta": "¿Cuánto demora un proyecto?",
+      "respuesta": "Depende del alcance. Te indicamos el plazo junto con la cotización."
+    }
+  ],
+  "testimonios": [],
+  "identidad": [
+    {
+      "titulo": "Misión",
+      "texto": "Ayudar a las empresas y emprendimientos a contar su historia, con diseño y publicidad creativa que conecte con su público.",
+      "puntos": [],
+      "imagen": "img/portafolio/identidad.jpg"
+    },
+    {
+      "titulo": "Visión",
+      "texto": "Ser una agencia de referencia en Bolivia por crear marcas que se recuerdan y dejan huella.",
+      "puntos": [],
+      "imagen": "img/portafolio/redes.jpg"
+    },
+    {
+      "titulo": "Objetivos",
+      "texto": "Trabajamos cada proyecto con estas metas:",
+      "puntos": [
+        "Entender la necesidad de cada cliente",
+        "Entregar diseños creativos y de calidad",
+        "Cumplir los plazos acordados",
+        "Fortalecer la presencia de cada marca"
+      ],
+      "imagen": "img/portafolio/packaging.jpg"
+    }
+  ]
 }

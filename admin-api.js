@@ -14,7 +14,11 @@ const DURACION = 8 * 60 * 60 * 1000;
 const sesiones = new Map(); // token -> vencimiento
 const fallos = new Map();   // ip -> { n, hasta }
 const ICONOS = ["marca", "megafono", "editorial", "caja", "redes", "impresora"];
-const TIPOS = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
+const TIPOS = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "video/mp4", webm: "video/webm" };
+const MAX_VIDEO = 80 * 1024 * 1024; // Cloudflare gratuito limita cada subida a 100 MB
+
+// Completa con los valores iniciales los campos que aún no existan en lo guardado
+const leer = () => ({ ...JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json"))), ...JSON.parse(fs.readFileSync(CONTENIDO)) });
 
 const responder = (res, codigo, datos, extra = {}) => {
   res.writeHead(codigo, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra });
@@ -41,6 +45,11 @@ const texto = (v, max = 200) => String(v ?? "").slice(0, max);
 const lista = (v, max = 40) => (Array.isArray(v) ? v.slice(0, max) : []);
 const enlace = v => (/^https?:\/\/\S+$/i.test(texto(v, 500).trim()) ? texto(v, 500).trim() : "");
 const imagen = v => (/^(img|uploads)\/[\w\-/]+\.(png|jpg|webp)$/.test(v) ? v : "");
+const youtube = v => {
+  const m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(texto(v, 300).trim());
+  return m ? `https://youtu.be/${m[1]}` : "";
+};
+const medio = v => imagen(v) || (/^uploads\/[a-f0-9]{24}\.(mp4|webm)$/.test(v) ? v : youtube(v));
 const limpiar = c => ({
   whatsapp: texto(c.whatsapp, 30).replace(/\D/g, ""),
   mensajeWhatsapp: texto(c.mensajeWhatsapp, 500),
@@ -60,16 +69,87 @@ const limpiar = c => ({
     incluye: lista(s.incluye, 15).map(t => texto(t, 120))
   })),
   trabajos: lista(c.trabajos, 60).map(t => {
-    const imagenes = lista(t.imagenes, 20).map(imagen).filter(Boolean);
-    return { titulo: texto(t.titulo, 80), texto: texto(t.texto, 600), portada: imagenes[0] || "img/hero.jpg", imagenes: imagenes.length ? imagenes : ["img/hero.jpg"] };
+    const imagenes = lista(t.imagenes, 20).map(medio).filter(Boolean);
+    return { categoria: texto(t.categoria, 30).trim(), titulo: texto(t.titulo, 80), texto: texto(t.texto, 600), portada: imagenes[0] || "img/hero.jpg", imagenes: imagenes.length ? imagenes : ["img/hero.jpg"] };
   }),
-  clientes: lista(c.clientes).map(x => ({ nombre: texto(x.nombre, 60), logo: imagen(x.logo) }))
+  clientes: lista(c.clientes).map(x => ({ nombre: texto(x.nombre, 60), logo: imagen(x.logo) })),
+  portadas: lista(c.portadas, 8).map(imagen).filter(Boolean),
+  identidad: ["Misión", "Visión", "Objetivos"].map((nombre, i) => {
+    const b = c.identidad?.[i] || {};
+    return { titulo: texto(b.titulo, 60) || nombre, texto: texto(b.texto, 2000), puntos: lista(b.puntos, 12).map(t => texto(t, 200)), imagen: imagen(b.imagen) || "img/hero.jpg" };
+  }),
+  proceso: lista(c.proceso, 8).map(p => ({ titulo: texto(p.titulo, 60), texto: texto(p.texto, 300) })),
+  preguntas: lista(c.preguntas, 20).map(p => ({ pregunta: texto(p.pregunta, 200), respuesta: texto(p.respuesta, 1000) })),
+  testimonios: lista(c.testimonios, 20).map(t => ({ nombre: texto(t.nombre, 80), empresa: texto(t.empresa, 80), texto: texto(t.texto, 600) }))
 });
 
 const firma = b =>
   b.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])) ? "png" :
   b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? "jpg" :
   b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP" ? "webp" : null;
+
+// Borra archivos que ya no se usan (con un día de margen) para no llenar el volumen
+function limpiarSubidas() {
+  const usado = [CONTENIDO, CONTENIDO + ".bak"].filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, "utf8")).join();
+  for (const n of fs.readdirSync(SUBIDAS)) {
+    const f = path.join(SUBIDAS, n);
+    if (!usado.includes("uploads/" + n) && Date.now() - fs.statSync(f).mtimeMs > 864e5) fs.unlinkSync(f);
+  }
+}
+
+// El video se escribe directo al disco, sin cargarlo entero en memoria
+function guardarVideo(req, res) {
+  const temporal = path.join(SUBIDAS, crypto.randomBytes(12).toString("hex") + ".tmp");
+  const salida = fs.createWriteStream(temporal);
+  let total = 0, cabeza = Buffer.alloc(0), terminado = false;
+  const fallar = (codigo, error) => {
+    if (terminado) return;
+    terminado = true;
+    req.unpipe(salida); req.resume();
+    salida.destroy();
+    fs.rm(temporal, { force: true }, () => {});
+    responder(res, codigo, { error });
+  };
+  req.on("data", p => {
+    total += p.length;
+    if (cabeza.length < 12) cabeza = Buffer.concat([cabeza, p]).subarray(0, 12);
+    if (total > MAX_VIDEO) fallar(413, "El video supera 80 MB. Súbelo a YouTube y pega el enlace");
+  });
+  req.on("aborted", () => fallar(400, "Subida interrumpida"));
+  salida.on("error", () => fallar(500, "No se pudo guardar. Revisa el espacio del volumen"));
+  salida.on("finish", () => {
+    if (terminado) return;
+    const ext = cabeza.toString("ascii", 4, 8) === "ftyp" ? "mp4" : cabeza.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3])) ? "webm" : null;
+    if (!ext) return fallar(400, "Solo se aceptan videos MP4 o WEBM");
+    terminado = true;
+    const nombre = path.basename(temporal, ".tmp") + "." + ext;
+    fs.renameSync(temporal, path.join(SUBIDAS, nombre));
+    responder(res, 200, { ruta: "uploads/" + nombre });
+  });
+  req.pipe(salida);
+}
+
+// Sirve archivos subidos, con soporte de rangos (necesario para reproducir video)
+function enviarSubida(req, res, nombre, ext) {
+  const archivo = path.join(SUBIDAS, nombre);
+  fs.stat(archivo, (err, info) => {
+    if (err) { res.writeHead(404); return res.end(); }
+    const cab = { "Content-Type": TIPOS[ext], "Cache-Control": "public, max-age=31536000", "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" };
+    let inicio = 0, fin = info.size - 1, codigo = 200;
+    const r = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (r && (r[1] || r[2])) {
+      if (r[1]) { inicio = Number(r[1]); if (r[2]) fin = Math.min(Number(r[2]), fin); }
+      else inicio = Math.max(info.size - Number(r[2]), 0);
+      if (inicio > fin) { res.writeHead(416, { "Content-Range": `bytes */${info.size}` }); return res.end(); }
+      codigo = 206;
+      cab["Content-Range"] = `bytes ${inicio}-${fin}/${info.size}`;
+    }
+    cab["Content-Length"] = fin - inicio + 1;
+    res.writeHead(codigo, cab);
+    if (req.method === "HEAD") return res.end();
+    fs.createReadStream(archivo, { start: inicio, end: fin }).on("error", () => res.destroy()).pipe(res);
+  });
+}
 
 async function api(req, res, ruta) {
   // Exigir esta cabecera impide que otro sitio envíe formularios en nombre del administrador
@@ -100,15 +180,17 @@ async function api(req, res, ruta) {
   }
   if (ruta === "/api/contenido" && req.method === "GET") {
     const sinDisco = !!process.env.RAILWAY_ENVIRONMENT && !process.env.RAILWAY_VOLUME_MOUNT_PATH && !process.env.DATA_DIR;
-    return responder(res, 200, { contenido: JSON.parse(fs.readFileSync(CONTENIDO)), sinDisco });
+    return responder(res, 200, { contenido: leer(), sinDisco });
   }
   if (ruta === "/api/contenido" && req.method === "PUT") {
     const nuevo = limpiar(JSON.parse(await leerCuerpo(req, 500_000)));
     fs.copyFileSync(CONTENIDO, CONTENIDO + ".bak");
     fs.writeFileSync(CONTENIDO + ".tmp", JSON.stringify(nuevo, null, 2));
     fs.renameSync(CONTENIDO + ".tmp", CONTENIDO);
+    limpiarSubidas();
     return responder(res, 200, { contenido: nuevo });
   }
+  if (ruta === "/api/video" && req.method === "POST") return guardarVideo(req, res);
   if (ruta === "/api/imagen" && req.method === "POST") {
     const datos = await leerCuerpo(req, 6 * 1024 * 1024);
     const ext = firma(datos);
@@ -126,17 +208,11 @@ module.exports = (req, res) => {
   if (ruta === "/admin") { res.writeHead(301, { Location: "/admin/" }); res.end(); return true; }
   if (ruta === "/js/config.js") {
     res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
-    res.end("window.CONFIG = " + fs.readFileSync(CONTENIDO, "utf8") + ";");
+    res.end("window.CONFIG = " + JSON.stringify(leer()) + ";");
     return true;
   }
-  const subida = /^\/uploads\/([a-f0-9]{24}\.(png|jpg|webp))$/.exec(ruta);
-  if (subida) {
-    fs.readFile(path.join(SUBIDAS, subida[1]), (err, datos) => {
-      res.writeHead(err ? 404 : 200, err ? {} : { "Content-Type": TIPOS[subida[2]], "Cache-Control": "public, max-age=31536000", "X-Content-Type-Options": "nosniff" });
-      res.end(err ? undefined : datos);
-    });
-    return true;
-  }
+  const subida = /^\/uploads\/([a-f0-9]{24}\.(png|jpg|webp|mp4|webm))$/.exec(ruta);
+  if (subida) { enviarSubida(req, res, subida[1], subida[2]); return true; }
   if (!ruta.startsWith("/api/")) return false;
   api(req, res, ruta).catch(e => { if (!res.headersSent) responder(res, 400, { error: e.message }); });
   return true;

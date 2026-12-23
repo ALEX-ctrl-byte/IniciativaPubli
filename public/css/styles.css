@@ -153,3 +153,73 @@ textarea{resize:vertical}
   .pie-int{grid-template-columns:1fr;padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Portada en carrusel */
+.hero-img img{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.hero-img img.ver{opacity:1}
+.puntos{position:absolute;right:24px;bottom:48px;z-index:2;display:flex;gap:8px}
+.puntos button{width:11px;height:11px;border-radius:9px;background:#fff;box-shadow:0 0 4px #0008;transition:width .3s}
+.puntos button.ver{width:30px;background:var(--naranja)}
+.hero-txt h1,.hero-txt .lema,.hero-btns{animation:subir .8s both}
+.hero-txt .lema{animation-delay:.15s}.hero-btns{animation-delay:.3s}
+@keyframes subir{from{opacity:0;transform:translateY(24px)}}
+
+.nosotros{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:56px}
+.nosotros .titulo{justify-content:flex-start;margin-bottom:16px}
+.nosotros .titulo::before{display:none}.nosotros .titulo::after{width:80px}
+#txt-nosotros p{font-size:19px;margin-bottom:14px}
+.proceso{list-style:none;counter-reset:paso;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proceso li{counter-increment:paso;background:var(--crema);border-radius:16px;padding:22px;border-bottom:4px solid var(--naranja);transition:transform .25s,box-shadow .25s}
+.proceso li:hover{transform:translateY(-6px);box-shadow:0 12px 26px #0a1c4522}
+.proceso li::before{content:"0" counter(paso);font-size:34px;font-weight:900;color:var(--naranja)}
+
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:20px}
+.filtros button{padding:7px 20px;border-radius:99px;border:1.5px solid var(--azul);font-weight:600;transition:.2s}
+.filtros button.ver{background:var(--azul);color:#fff}
+.trabajo video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.trabajo u{position:absolute;top:12px;right:12px;text-decoration:none;background:var(--naranja);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+
+#p-medio{display:grid;place-items:center;min-height:220px}
+#p-medio>*{width:100%;max-height:52dvh;object-fit:contain;border:0}
+#p-medio iframe{aspect-ratio:16/9;height:auto}
+.miniaturas{display:flex;gap:8px;overflow-x:auto;padding:10px 28px 0}
+.miniaturas:empty{display:none}
+.miniaturas button{flex:none;width:76px;height:54px;border:3px solid transparent;border-radius:8px;overflow:hidden}
+.miniaturas button.ver{border-color:var(--naranja)}
+.miniaturas button>*{width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+.opiniones{background:var(--azul);color:#fff}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.tarjetas figure{background:#ffffff12;border-radius:16px;padding:24px;display:grid;gap:14px;border-top:4px solid var(--naranja)}
+.tarjetas blockquote{font-style:italic;font-size:18px}
+.tarjetas figcaption span{display:block;opacity:.75}
+
+.preguntas{max-width:820px;padding-bottom:56px}
+.preguntas details{border-bottom:1px solid #dde0e8;padding:16px 4px}
+#lista-preguntas{margin-top:14px}
+.preguntas summary{font-size:19px;font-weight:700;cursor:pointer}
+.preguntas summary::marker{color:var(--naranja)}
+.preguntas details p{margin-top:10px}
+
+.subir-arriba{position:fixed;left:18px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--azul);color:#fff;font-size:22px;box-shadow:0 4px 14px #0004}
+@media(max-width:760px){
+  .nosotros{grid-template-columns:1fr;gap:28px}
+  .proceso{grid-template-columns:1fr}
+  .hero-img{position:relative;inset:auto;aspect-ratio:4/3}
+  .hero-img img{position:absolute;height:100%}
+  .puntos{bottom:auto;top:calc(75vw - 28px);right:14px}
+}
+
+/* Misión, visión y objetivos */
+.identidad{display:grid;gap:44px;padding-bottom:40px}
+.identidad article{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.identidad article:nth-child(even) img{order:-1}
+.identidad h2{font-size:34px;font-weight:900;margin-bottom:12px;padding-left:16px;border-left:6px solid var(--naranja);line-height:1.1}
+.identidad p{font-size:19px}
+.identidad ul{margin:14px 0 0 20px;font-size:18px;display:grid;gap:6px}
+.identidad li::marker{color:var(--naranja)}
+.identidad img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:18px;box-shadow:0 12px 30px #0a1c4526}
+@media(max-width:760px){
+  .identidad article{grid-template-columns:1fr;gap:18px}
+  .identidad article:nth-child(even) img{order:0}
+}

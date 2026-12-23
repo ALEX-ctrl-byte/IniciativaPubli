@@ -55,10 +55,27 @@
     if (servicio) $("#sel-servicio").value = servicio;
   };
 
-  /* Imágenes generales */
-  $(".hero-img img").src = C.imagenes.hero;
+  /* Logos */
   $(".logo img").src = C.imagenes.logo;
   $(".logo-pie img").src = C.imagenes.logoPie;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Portada en carrusel */
+  const diapos = [C.imagenes.hero, ...C.portadas];
+  let diapo = 0;
+  diapos.forEach((ruta, i) => {
+    $("#diapos").append(crear("img", { src: ruta, alt: i ? "" : "Trabajos de Iniciativa Publicidad", className: i ? "" : "ver" }));
+    const p = crear("button", { type: "button", className: i ? "" : "ver" });
+    p.setAttribute("aria-label", `Imagen ${i + 1}`);
+    p.onclick = () => mostrar(i);
+    if (diapos.length > 1) $("#puntos").append(p);
+  });
+  const mostrar = i => {
+    diapo = i;
+    $$("#diapos img").forEach((n, k) => n.classList.toggle("ver", k === i));
+    $$("#puntos button").forEach((n, k) => n.classList.toggle("ver", k === i));
+  };
+  if (!quieto && diapos.length > 1) setInterval(() => { if (!document.hidden) mostrar((diapo + 1) % diapos.length); }, 5000);
 
   /* Servicios */
   C.servicios.forEach(s => {
@@ -76,26 +93,39 @@
   });
   $("#sel-servicio").append(new Option("Otro"));
 
-  /* Portafolio */
+  /* Portafolio con fotos y videos */
+  const M = window.MEDIOS;
   let actual, indice = 0;
   const pintar = () => {
-    $("#p-img").src = actual.imagenes[indice];
-    $("#p-img").alt = actual.titulo;
+    const ruta = actual.imagenes[indice];
+    $("#p-medio").replaceChildren(M.visor(ruta, actual.titulo));
     $("#g-ant").hidden = $("#g-sig").hidden = actual.imagenes.length < 2;
+    $$("#p-mini button").forEach((b, i) => b.classList.toggle("ver", i === indice));
   };
   const mover = d => { indice = (indice + d + actual.imagenes.length) % actual.imagenes.length; pintar(); };
   $("#g-ant").onclick = () => mover(-1);
   $("#g-sig").onclick = () => mover(1);
   $("#m-trabajo").addEventListener("keydown", e => {
+    if (e.target.tagName === "VIDEO") return;
     if (e.key === "ArrowLeft") mover(-1);
     if (e.key === "ArrowRight") mover(1);
   });
+  $("#m-trabajo").addEventListener("close", () => $("#p-medio").replaceChildren());
   C.trabajos.forEach(t => {
-    const b = crear("button", { type: "button", className: "trabajo" },
-      crear("img", { src: t.portada, alt: "", loading: "lazy" }),
+    const portada = t.imagenes.find(r => !M.esVideo(r)) || t.imagenes[0];
+    const b = crear("button", { type: "button", className: "trabajo" }, M.miniatura(portada),
       crear("span", {}, crear("i"), t.titulo, crear("b", { textContent: "→" })));
+    if (t.imagenes.some(M.esVideo)) b.append(crear("u", { textContent: "▶ Video" }));
+    b.dataset.cat = t.categoria || "";
     b.onclick = () => {
-      actual = t; indice = 0; pintar();
+      actual = t; indice = 0;
+      $("#p-mini").replaceChildren(...(t.imagenes.length > 1 ? t.imagenes.map((r, i) => {
+        const m = crear("button", { type: "button" }, M.miniatura(r));
+        m.setAttribute("aria-label", `Ver elemento ${i + 1}`);
+        m.onclick = () => { indice = i; pintar(); };
+        return m;
+      }) : []));
+      pintar();
       $("#p-tit").textContent = t.titulo;
       $("#p-txt").textContent = t.texto;
       $("#p-cotizar").onclick = () => cotizar(C.servicios.find(s => t.titulo.toLowerCase().includes(s.titulo.toLowerCase()))?.titulo);
@@ -103,6 +133,31 @@
     };
     $("#lista-trabajos").append(b);
   });
+  const categorias = [...new Set(C.trabajos.map(t => t.categoria).filter(Boolean))];
+  if (categorias.length > 1) ["Todos", ...categorias].forEach((nombre, i) => {
+    const f = crear("button", { type: "button", textContent: nombre, className: i ? "" : "ver" });
+    f.onclick = () => {
+      $$("#filtros button").forEach(x => x.classList.toggle("ver", x === f));
+      $$(".trabajo").forEach(t => (t.hidden = i > 0 && t.dataset.cat !== nombre));
+    };
+    $("#filtros").append(f);
+  });
+
+  /* Misión, visión y objetivos */
+  C.identidad.forEach(b => {
+    const texto = crear("div", {}, crear("h2", { textContent: b.titulo }), crear("p", { textContent: b.texto }));
+    if (b.puntos.length) texto.append(crear("ul", {}, ...b.puntos.map(t => crear("li", { textContent: t }))));
+    $("#identidad").append(crear("article", { className: "revelar" }, texto, crear("img", { src: b.imagen, alt: b.titulo, loading: "lazy" })));
+  });
+
+  /* Proceso, testimonios y preguntas */
+  C.proceso.forEach(p => $("#proceso").append(crear("li", {}, crear("h3", { textContent: p.titulo }), crear("p", { textContent: p.texto }))));
+  C.testimonios.forEach(t => $("#lista-testimonios").append(crear("figure", {},
+    crear("blockquote", { textContent: t.texto }), crear("figcaption", {}, crear("strong", { textContent: t.nombre }), crear("span", { textContent: t.empresa })))));
+  $("#testimonios").hidden = !C.testimonios.length;
+  C.preguntas.forEach(p => $("#lista-preguntas").append(crear("details", {}, crear("summary", { textContent: p.pregunta }), crear("p", { textContent: p.respuesta }))));
+  $("#preguntas").hidden = !C.preguntas.length;
+  $("#arriba").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
   /* Clientes: carrusel */
   const pista = $("#pista");
@@ -119,7 +174,6 @@
   };
   $("#cli-ant").onclick = () => girar(-1);
   $("#cli-sig").onclick = () => girar(1);
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!quieto) {
     const car = $(".carrusel");
     setInterval(() => { if (!car.matches(":hover, :focus-within") && !document.hidden) girar(1); }, 3500);
@@ -162,7 +216,8 @@
   const alDesplazar = () => {
     $("#cabecera").classList.toggle("sombra", scrollY > 10);
     let id = "inicio";
-    ["servicios", "portafolio"].forEach(s => { if ($("#" + s).getBoundingClientRect().top < innerHeight * .4) id = s; });
+    $("#arriba").hidden = scrollY < 600;
+    ["servicios", "nosotros", "portafolio"].forEach(s => { if ($("#" + s).getBoundingClientRect().top < innerHeight * .4) id = s; });
     $$("#menu a").forEach(a => a.classList.toggle("activo", a.hash === "#" + id));
   };
   addEventListener("scroll", alDesplazar, { passive: true });

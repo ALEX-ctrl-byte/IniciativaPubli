@@ -13,7 +13,7 @@ const TIPOS = {
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2"
 };
 
-http.createServer((req, res) => {
+const servidor = http.createServer((req, res) => {
   if (admin(req, res)) return;
   const fin = (codigo, texto) => { res.writeHead(codigo, { "Content-Type": "text/plain; charset=utf-8" }); res.end(texto); };
   if (req.method !== "GET" && req.method !== "HEAD") return fin(405, "Método no permitido");
@@ -43,4 +43,6 @@ http.createServer((req, res) => {
     res.writeHead(200, cabeceras);
     res.end(req.method === "HEAD" ? undefined : datos);
   });
-}).listen(PUERTO, "0.0.0.0", () => console.log("Sitio en el puerto " + PUERTO));
+});
+servidor.requestTimeout = 15 * 60 * 1000; // subidas de video con conexiones lentas
+servidor.listen(PUERTO, "0.0.0.0", () => console.log("Sitio en el puerto " + PUERTO));

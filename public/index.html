@@ -17,7 +17,7 @@
     <a href="#inicio" class="logo"><img src="img/logo.png" alt="Iniciativa Publicidad"></a>
     <nav id="menu" aria-label="Principal">
       <a href="#inicio" class="activo">Inicio</a>
-      <button type="button" data-abrir="m-nosotros">Nosotros</button>
+      <a href="#nosotros">Nosotros</a>
       <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
       <button type="button" data-abrir="m-contacto">Contacto</button>
@@ -29,7 +29,8 @@
 
 <main>
   <section class="hero" id="inicio">
-    <div class="hero-img"><img src="img/hero.jpg" alt="Muestras de diseño de Iniciativa Publicidad"></div>
+    <div class="hero-img" id="diapos"></div>
+    <div class="puntos" id="puntos"></div>
     <div class="cont hero-txt">
       <h1>Diseñamos<br><em>ideas</em> que<br>dejan <em>huella</em></h1>
       <span class="raya"></span>
@@ -43,9 +44,21 @@
 
   <section class="cont" id="servicios" aria-label="Servicios"><div class="servicios" id="lista-servicios"></div></section>
 
+  <section class="cont seccion nosotros revelar" id="nosotros">
+    <div>
+      <h2 class="titulo"><span>Sobre <em>nosotros</em></span></h2>
+      <div id="txt-nosotros"></div>
+      <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Trabajemos juntos <b>›</b></button>
+    </div>
+    <ol class="proceso" id="proceso"></ol>
+  </section>
+
+  <section class="cont identidad" id="identidad" aria-label="Misión, visión y objetivos"></section>
+
   <section class="cont seccion revelar" id="portafolio">
     <h2 class="titulo">Nuestros trabajos</h2>
     <p class="sub">Creatividad, diseño y estrategia en cada proyecto.</p>
+    <div class="filtros" id="filtros"></div>
     <div class="trabajos" id="lista-trabajos"></div>
   </section>
 
@@ -59,6 +72,10 @@
     </div>
   </section>
 
+  <section class="opiniones seccion revelar" id="testimonios" hidden>
+    <div class="cont"><h2 class="titulo"><span>Lo que <em>dicen</em></span></h2><div class="tarjetas" id="lista-testimonios"></div></div>
+  </section>
+
   <section class="cont seccion clientes revelar" id="clientes">
     <h2 class="titulo"><span>Nuestros <em>Clientes</em></span></h2>
     <div class="carrusel">
@@ -66,6 +83,11 @@
       <div class="pista" id="pista"></div>
       <button type="button" class="flecha" id="cli-sig" aria-label="Siguiente">→</button>
     </div>
+  </section>
+
+  <section class="cont seccion preguntas revelar" id="preguntas">
+    <h2 class="titulo"><span>Preguntas <em>frecuentes</em></span></h2>
+    <div id="lista-preguntas"></div>
   </section>
 </main>
 
@@ -82,13 +104,8 @@
   <div class="franja"></div>
 </footer>
 
+<button type="button" class="subir-arriba" id="arriba" aria-label="Volver arriba" hidden>↑</button>
 <a class="wsp-flotante" id="wsp-flotante" href="#" aria-label="Escríbenos por WhatsApp"></a>
-
-<dialog id="m-nosotros" aria-labelledby="t-nos">
-  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
-  <div class="m-cuerpo"><h3 id="t-nos">Nosotros</h3><div id="txt-nosotros"></div>
-  <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Hablemos de tu proyecto</button></div>
-</dialog>
 
 <dialog id="m-servicio" aria-labelledby="s-tit">
   <button class="cerrar" type="button" aria-label="Cerrar">×</button>
@@ -98,7 +115,8 @@
 
 <dialog id="m-trabajo" class="ancho" aria-labelledby="p-tit">
   <button class="cerrar" type="button" aria-label="Cerrar">×</button>
-  <div class="galeria"><button type="button" class="flecha izq" id="g-ant" aria-label="Imagen anterior">←</button><img id="p-img" alt=""><button type="button" class="flecha der" id="g-sig" aria-label="Imagen siguiente">→</button></div>
+  <div class="galeria"><div id="p-medio"></div><button type="button" class="flecha izq" id="g-ant" aria-label="Anterior">←</button><button type="button" class="flecha der" id="g-sig" aria-label="Siguiente">→</button></div>
+  <div class="miniaturas" id="p-mini"></div>
   <div class="m-cuerpo"><h3 id="p-tit"></h3><p id="p-txt"></p>
   <button type="button" class="btn btn-naranja" id="p-cotizar">Quiero algo así</button></div>
 </dialog>
@@ -120,6 +138,7 @@
 <div class="aviso" id="aviso" role="status"></div>
 <script src="js/iconos-redes.js"></script>
 <script src="js/config.js"></script>
+<script src="js/medios.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

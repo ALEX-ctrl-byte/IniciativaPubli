@@ -10,7 +10,9 @@ Para probarlo en tu computadora:
 - Mac o Linux: `ADMIN_PASSWORD="una-clave-larga" npm start`
 - Windows (PowerShell): `$env:ADMIN_PASSWORD="una-clave-larga"; npm start`
 
-Desde el panel se cambian contactos, redes, imagen principal, logos, "Nosotros", servicios, trabajos y clientes. Después de editar, pulsa **Guardar cambios**.
+Desde el panel se cambian portada, logos, "Nosotros", pasos de trabajo, servicios, trabajos (fotos y videos), clientes, testimonios, preguntas, contacto y redes.
+
+**Videos:** MP4 (recomendado) o WEBM de hasta 80 MB. Ocupan espacio del volumen; para videos largos conviene YouTube y pegar el enlace. Después de editar, pulsa **Guardar cambios**.
 
 ## 3. Pendientes antes de publicar
 - [ ] WhatsApp y enlaces de redes

@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...hijos) => { const n = Object.assign(document.createElement(tag), props); n.append(...hijos); return n; };
 let C, cambios = false, temporizador;
 
-const avisar = t => { $("#aviso").textContent = t; clearTimeout(temporizador); temporizador = setTimeout(() => ($("#aviso").textContent = ""), 4000); };
+const avisar = (t, fijo) => { $("#aviso").textContent = t; clearTimeout(temporizador); if (!fijo) temporizador = setTimeout(() => ($("#aviso").textContent = ""), 5000); };
 const marcar = (si = true) => { cambios = si; $("#estado").textContent = si ? "Hay cambios sin guardar" : "Todo guardado"; };
 const pedir = async (url, method = "GET", body) => {
   const r = await fetch(url, { method, body, headers: { "X-Panel": "1" } });
@@ -23,20 +23,46 @@ async function subir(archivo) {
   const blob = await new Promise(ok => lienzo.toBlob(ok, "image/webp", 0.86));
   return (await pedir("/api/imagen", "POST", blob)).ruta;
 }
-const selector = (rotulo, varios, alSubir) => {
-  const input = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", multiple: varios });
+/* Video: XMLHttpRequest permite mostrar el porcentaje */
+const subirVideo = archivo => new Promise((ok, mal) => {
+  if (archivo.size > 80 * 1024 * 1024) return mal(new Error("El video supera 80 MB. Súbelo a YouTube y pega el enlace"));
+  const x = new XMLHttpRequest();
+  x.open("POST", "/api/video");
+  x.setRequestHeader("X-Panel", "1");
+  x.upload.onprogress = e => avisar(`Subiendo video… ${Math.round((e.loaded / e.total) * 100)}%`, true);
+  x.onerror = () => mal(new Error("Se cortó la conexión"));
+  x.onload = () => {
+    let d = {};
+    try { d = JSON.parse(x.responseText); } catch {}
+    x.status === 200 ? ok(d.ruta) : mal(new Error(d.error || "No se pudo subir el video"));
+  };
+  x.send(archivo);
+});
+let subiendo = 0;
+const selector = (rotulo, varios, alSubir, video) => {
+  const input = el("input", { type: "file", accept: video ? "video/mp4,video/webm" : "image/png,image/jpeg,image/webp", multiple: varios });
   input.onchange = async () => {
+    subiendo++; $("#guardar").disabled = true;
     try {
-      avisar("Subiendo imagen…");
-      for (const f of input.files) alSubir(await subir(f));
-      marcar(); pintar(); avisar("Imagen lista. Pulsa Guardar cambios");
-    } catch (e) { avisar(e.message || "No se pudo leer la imagen"); }
+      avisar(video ? "Subiendo video…" : "Subiendo imagen…", true);
+      for (const f of input.files) { alSubir(await (video ? subirVideo(f) : subir(f))); marcar(); }
+      pintar(); avisar("Listo. Pulsa Guardar cambios");
+    } catch (e) { pintar(); avisar(e.message || "No se pudo leer el archivo"); }
+    finally { if (!--subiendo) $("#guardar").disabled = false; }
   };
   return el("label", { className: "subir" }, rotulo, input);
 };
+
+const boton = (textContent, onclick, extra = {}) => el("button", { type: "button", textContent, onclick, ...extra });
+const moverEn = (arr, i, d) => { [arr[i], arr[i + d]] = [arr[i + d], arr[i]]; marcar(); pintar(); };
+/* Miniaturas con orden y quitar */
+const galeria = arr => arr.map((r, i) => el("div", { className: "foto" }, MEDIOS.miniatura(r), el("div", {},
+  boton("←", () => moverEn(arr, i, -1), { disabled: i === 0, title: "Mover antes" }),
+  boton("→", () => moverEn(arr, i, 1), { disabled: i === arr.length - 1, title: "Mover después" }),
+  boton("Quitar", () => { arr.splice(i, 1); marcar(); pintar(); }, { className: "quitar" }))));
 const foto = (ruta, alQuitar) => {
-  const f = el("div", { className: "foto" }, el("img", { src: "/" + ruta, alt: "" }));
-  if (alQuitar) f.append(el("button", { type: "button", textContent: "Quitar", onclick: () => { alQuitar(); marcar(); pintar(); } }));
+  const f = el("div", { className: "foto" }, MEDIOS.miniatura(ruta));
+  if (alQuitar) f.append(boton("Quitar", () => { alQuitar(); marcar(); pintar(); }, { className: "quitar" }));
   return f;
 };
 const campo = (rotulo, obj, clave, tipo = "input") => {
@@ -46,52 +72,92 @@ const campo = (rotulo, obj, clave, tipo = "input") => {
   return el("label", {}, rotulo, c);
 };
 const lineas = (rotulo, obj, clave, separador) => {
-  const c = el("textarea", { rows: 4, value: obj[clave].join(separador) });
+  const c = el("textarea", { rows: 5, value: obj[clave].join(separador) });
   c.oninput = () => { obj[clave] = c.value.split(separador).map(t => t.trim()).filter(Boolean); marcar(); };
   return el("label", {}, rotulo, c);
 };
 const coleccion = (arr, nuevo, dibujar, rotulo, max) => {
-  const items = arr.map((x, i) => el("div", { className: "item" }, ...dibujar(x), el("button", {
-    type: "button", className: "quitar", textContent: "Eliminar",
-    onclick: () => { if (confirm("¿Eliminar este elemento?")) { arr.splice(i, 1); marcar(); pintar(); } }
-  })));
-  const agregar = el("button", { type: "button", textContent: "+ " + rotulo, onclick: () => { arr.push(nuevo()); marcar(); pintar(); } });
+  const items = arr.map((x, i) => el("div", { className: "item" },
+    el("div", { className: "barra" },
+      boton("↑ Subir", () => moverEn(arr, i, -1), { disabled: i === 0 }),
+      boton("↓ Bajar", () => moverEn(arr, i, 1), { disabled: i === arr.length - 1 }),
+      boton("Eliminar", () => { if (confirm("¿Eliminar este elemento?")) { arr.splice(i, 1); marcar(); pintar(); } }, { className: "quitar" })),
+    ...dibujar(x)));
+  const agregar = boton("+ " + rotulo, () => { arr.push(nuevo()); marcar(); pintar(); }, { className: "principal" });
   agregar.hidden = arr.length >= max;
   return [...items, agregar];
 };
+const enlaceYoutube = arr => {
+  const c = el("input", { placeholder: "Pega un enlace de YouTube" });
+  return el("div", { className: "enlace" }, c, boton("Agregar", () => {
+    const id = /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(c.value)?.[1];
+    if (!id) return avisar("Ese enlace de YouTube no es válido");
+    arr.push("https://youtu.be/" + id); marcar(); pintar();
+  }));
+};
 
-function pintar() {
-  const abiertas = [...document.querySelectorAll("details")].map(d => d.open);
-  const seccion = (titulo, ...hijos) => el("details", {}, el("summary", {}, el("h2", { textContent: titulo })), el("div", { className: "cuerpo" }, ...hijos));
-  const principal = (rotulo, clave) => el("div", { className: "item" }, el("strong", { textContent: rotulo }),
-    el("div", { className: "fotos" }, foto(C.imagenes[clave]), selector("Cambiar imagen", false, r => (C.imagenes[clave] = r))));
-  const iconos = { marca: "Pluma", megafono: "Megáfono", editorial: "Documento", caja: "Caja", redes: "Mensaje", impresora: "Impresora" };
+const iconos = { marca: "Pluma", megafono: "Megáfono", editorial: "Documento", caja: "Caja", redes: "Mensaje", impresora: "Impresora" };
+const redes = ["facebook", "instagram", "tiktok", "youtube"];
+const principal = (rotulo, clave) => el("div", { className: "item" }, el("strong", { textContent: rotulo }),
+  el("div", { className: "fotos" }, foto(C.imagenes[clave]), selector("Cambiar imagen", false, r => (C.imagenes[clave] = r))));
 
-  $("#secciones").replaceChildren(
-    seccion("Datos de contacto",
-      campo("WhatsApp (con código de país, ej. 591…)", C, "whatsapp"),
-      campo("Mensaje inicial de WhatsApp", C, "mensajeWhatsapp", "textarea"),
+const SECCIONES = [
+  ["Resumen", "Lo que hay publicado y lo que falta completar.", () => {
+    const tarjeta = (n, rotulo, i) => el("button", { type: "button", onclick: () => ir(i) }, el("b", { textContent: n }), rotulo);
+    const falta = [];
+    if (!C.whatsapp) falta.push("Número de WhatsApp");
+    redes.filter(r => !C.redes[r]).forEach(r => falta.push("Enlace de " + r));
+    if (!C.testimonios.length) falta.push("Testimonios (la sección se oculta mientras no haya)");
+    return [el("div", { className: "tarjetas" }, tarjeta(C.trabajos.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.clientes.length, "Clientes", 5), tarjeta(C.testimonios.length, "Testimonios", 6)),
+      el("div", { className: "item" }, el("strong", { textContent: falta.length ? "Pendiente:" : "Todo completo ✓" }), ...falta.map(t => el("span", { textContent: "• " + t })))];
+  }],
+  ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
+    principal("Primera imagen de la portada", "hero"),
+    el("div", { className: "item" }, el("strong", { textContent: "Más imágenes del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)))),
+    principal("Logo de arriba", "logo"), principal("Logo del pie (sobre azul)", "logoPie")]],
+  ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
+    ...C.identidad.map(b => el("div", { className: "item" }, el("strong", { textContent: b.titulo }),
+      campo("Título", b, "titulo"), campo("Texto", b, "texto", "textarea"), lineas("Lista (uno por línea, opcional)", b, "puntos", "\n"),
+      el("div", { className: "fotos" }, foto(b.imagen), selector("Cambiar imagen", false, r => (b.imagen = r))))),
+    el("div", { className: "item" }, lineas("Párrafos (separados por una línea en blanco)", C, "nosotros", "\n\n")),
+    el("strong", { textContent: "Pasos de trabajo" }),
+    ...coleccion(C.proceso, () => ({ titulo: "Nuevo paso", texto: "" }), p => [campo("Título", p, "titulo"), campo("Descripción", p, "texto", "textarea")], "Agregar paso", 8)]],
+  ["Servicios", "Cada servicio abre una ventana con su detalle.", () => coleccion(C.servicios, () => ({ icono: "marca", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
+    const sel = el("select", {}, ...Object.entries(iconos).map(([v, t]) => new Option(t, v)));
+    sel.value = s.icono;
+    sel.onchange = () => { s.icono = sel.value; marcar(); };
+    return [campo("Nombre", s, "titulo"), el("label", {}, "Icono", sel), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
+  }, "Agregar servicio", 12)],
+  ["Trabajos", "Fotos y videos. Videos: MP4 o WEBM de hasta 80 MB, o enlace de YouTube.", () => coleccion(C.trabajos, () => ({ titulo: "Nuevo trabajo", categoria: "", texto: "", imagenes: [] }), t => [
+    campo("Título", t, "titulo"), campo("Categoría (crea los filtros: Marca, Video…)", t, "categoria"), campo("Descripción", t, "texto", "textarea"),
+    el("strong", { textContent: "Fotos y videos" }),
+    el("div", { className: "fotos" }, ...galeria(t.imagenes), selector("+ Subir fotos", true, r => t.imagenes.push(r)), selector("+ Subir video", false, r => t.imagenes.push(r), true)),
+    enlaceYoutube(t.imagenes)
+  ], "Agregar trabajo", 60)],
+  ["Clientes", "Publica solo clientes reales y con su permiso.", () => coleccion(C.clientes, () => ({ nombre: "Nuevo cliente", logo: "" }), c => [
+    campo("Nombre", c, "nombre"),
+    el("div", { className: "fotos" }, ...(c.logo ? [foto(c.logo, () => (c.logo = ""))] : []), selector("Subir logo", false, r => (c.logo = r)))
+  ], "Agregar cliente", 40)],
+  ["Testimonios", "Solo opiniones reales de clientes que autorizaron publicarlas.", () => coleccion(C.testimonios, () => ({ nombre: "", empresa: "", texto: "" }), t => [
+    campo("Nombre", t, "nombre"), campo("Empresa o cargo", t, "empresa"), campo("Opinión", t, "texto", "textarea")
+  ], "Agregar testimonio", 20)],
+  ["Preguntas", "Preguntas frecuentes del final de la página.", () => coleccion(C.preguntas, () => ({ pregunta: "", respuesta: "" }), p => [
+    campo("Pregunta", p, "pregunta"), campo("Respuesta", p, "respuesta", "textarea")
+  ], "Agregar pregunta", 20)],
+  ["Contacto y redes", "WhatsApp, correo y enlaces.", () => [
+    el("div", { className: "item" }, campo("WhatsApp (con código de país, ej. 591…)", C, "whatsapp"), campo("Mensaje inicial de WhatsApp", C, "mensajeWhatsapp", "textarea"),
       campo("Correo", C, "correo"), campo("Ciudad", C, "ciudad"), campo("Enlace del mapa (https://…)", C, "mapa")),
-    seccion("Redes sociales", ...["facebook", "instagram", "tiktok", "youtube"].map(k => campo(`${k[0].toUpperCase()}${k.slice(1)} (https://…)`, C.redes, k))),
-    seccion("Imagen principal y logos", principal("Imagen principal", "hero"), principal("Logo de arriba", "logo"), principal("Logo del pie (sobre azul)", "logoPie")),
-    seccion("Nosotros", lineas("Párrafos (separados por una línea en blanco)", C, "nosotros", "\n\n")),
-    seccion("Servicios", ...coleccion(C.servicios, () => ({ icono: "marca", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
-      const sel = el("select", {}, ...Object.entries(iconos).map(([v, t]) => new Option(t, v)));
-      sel.value = s.icono;
-      sel.onchange = () => { s.icono = sel.value; marcar(); };
-      return [campo("Nombre", s, "titulo"), el("label", {}, "Icono", sel), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
-    }, "Agregar servicio", 12)),
-    seccion("Trabajos / portafolio", ...coleccion(C.trabajos, () => ({ titulo: "Nuevo trabajo", texto: "", imagenes: [] }), t => [
-      campo("Título", t, "titulo"), campo("Descripción", t, "texto", "textarea"),
-      el("strong", { textContent: "Imágenes (la primera es la portada)" }),
-      el("div", { className: "fotos" }, ...t.imagenes.map((r, i) => foto(r, () => t.imagenes.splice(i, 1))), selector("+ Subir imágenes", true, r => t.imagenes.push(r)))
-    ], "Agregar trabajo", 60)),
-    seccion("Clientes", ...coleccion(C.clientes, () => ({ nombre: "Nuevo cliente", logo: "" }), c => [
-      campo("Nombre", c, "nombre"),
-      el("div", { className: "fotos" }, ...(c.logo ? [foto(c.logo, () => (c.logo = ""))] : []), selector("Subir logo", false, r => (c.logo = r)))
-    ], "Agregar cliente", 40))
-  );
-  document.querySelectorAll("details").forEach((d, i) => (d.open = !!abiertas[i]));
+    el("div", { className: "item" }, ...redes.map(k => campo(`${k[0].toUpperCase()}${k.slice(1)} (https://…)`, C.redes, k)))]]
+];
+
+let activa = 0;
+const ir = i => { activa = i; pintar(); scrollTo(0, 0); };
+function pintar() {
+  const [titulo, ayuda, dibujar] = SECCIONES[activa];
+  $("#menu").replaceChildren(...SECCIONES.map(([t], i) => boton(t, () => ir(i), { className: i === activa ? "ver" : "" })));
+  $("#titulo").textContent = titulo;
+  $("#ayuda").textContent = ayuda;
+  $("#seccion").replaceChildren(...dibujar());
 }
 
 function mostrarLogin() { $("#panel").hidden = true; $("#login").hidden = false; }
