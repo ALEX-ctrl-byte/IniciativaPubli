@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 const admin = require("./admin-api");
+const crypto = require("crypto");
 
 const RAIZ = path.join(__dirname, "public");
 const PUERTO = process.env.PORT || 3000;
@@ -12,6 +13,12 @@ const TIPOS = {
   ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".woff2": "font/woff2"
 };
+
+// Versión de los archivos: así el navegador y Cloudflare nunca mezclan código viejo con nuevo
+const VERSION = crypto.createHash("sha1").update(
+  ["js/app.js", "js/medios.js", "js/iconos-redes.js", "css/styles.css", "admin/admin.js", "admin/admin.css"]
+    .map(f => fs.readFileSync(path.join(__dirname, "public", f))).join("")
+).digest("hex").slice(0, 10);
 
 const servidor = http.createServer((req, res) => {
   if (admin(req, res)) return;
@@ -26,6 +33,7 @@ const servidor = http.createServer((req, res) => {
   fs.readFile(archivo, (err, datos) => {
     if (err) return fin(404, "Página no encontrada");
     const ext = path.extname(archivo).toLowerCase();
+    if (ext === ".html") datos = Buffer.from(datos.toString().replace(/(src|href)="([^":]+\.(?:js|css))"/g, `$1="$2?v=${VERSION}"`));
     const cabeceras = {
       "Content-Type": TIPOS[ext] || "application/octet-stream",
       // Sin caché larga para que los cambios de imágenes y datos se vean pronto

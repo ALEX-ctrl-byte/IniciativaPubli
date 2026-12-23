@@ -157,7 +157,7 @@ textarea{resize:vertical}
 /* Portada en carrusel */
 .hero-img img{position:absolute;inset:0;opacity:0;transition:opacity 1s}
 .hero-img img.ver{opacity:1}
-.puntos{position:absolute;right:24px;bottom:48px;z-index:2;display:flex;gap:8px}
+.puntos{position:absolute;right:100px;bottom:48px;z-index:2;display:flex;gap:8px}
 .puntos button{width:11px;height:11px;border-radius:9px;background:#fff;box-shadow:0 0 4px #0008;transition:width .3s}
 .puntos button.ver{width:30px;background:var(--naranja)}
 .hero-txt h1,.hero-txt .lema,.hero-btns{animation:subir .8s both}

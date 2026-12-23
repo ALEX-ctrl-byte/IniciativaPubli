@@ -34,6 +34,12 @@
     window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
   };
 
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hamb = $("#hamb"), menu = $("#menu");
+  const cerrarMenu = () => { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); };
+  /* Cada bloque va protegido: si uno falla, el resto de la página sigue funcionando */
+  const parte = fn => { try { fn(); } catch (e) { console.error(e); } };
+
   /* Modales */
   const abrir = id => {
     cerrarMenu();
@@ -56,13 +62,16 @@
   };
 
   /* Logos */
+  parte(() => {
   $(".logo img").src = C.imagenes.logo;
   $(".logo-pie img").src = C.imagenes.logoPie;
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
 
   /* Portada en carrusel */
+  parte(() => {
   const diapos = [C.imagenes.hero, ...C.portadas];
   let diapo = 0;
+  $("#diapos").replaceChildren();
   diapos.forEach((ruta, i) => {
     $("#diapos").append(crear("img", { src: ruta, alt: i ? "" : "Trabajos de Iniciativa Publicidad", className: i ? "" : "ver" }));
     const p = crear("button", { type: "button", className: i ? "" : "ver" });
@@ -76,8 +85,10 @@
     $$("#puntos button").forEach((n, k) => n.classList.toggle("ver", k === i));
   };
   if (!quieto && diapos.length > 1) setInterval(() => { if (!document.hidden) mostrar((diapo + 1) % diapos.length); }, 5000);
+  });
 
   /* Servicios */
+  parte(() => {
   C.servicios.forEach(s => {
     const b = crear("button", { type: "button", className: "servicio", innerHTML: icono(s.icono) }, crear("span", { textContent: s.titulo }));
     b.onclick = () => {
@@ -92,8 +103,10 @@
     $("#sel-servicio").append(new Option(s.titulo));
   });
   $("#sel-servicio").append(new Option("Otro"));
+  });
 
   /* Portafolio con fotos y videos */
+  parte(() => {
   const M = window.MEDIOS;
   let actual, indice = 0;
   const pintar = () => {
@@ -142,15 +155,19 @@
     };
     $("#filtros").append(f);
   });
+  });
 
   /* Misión, visión y objetivos */
+  parte(() => {
   C.identidad.forEach(b => {
     const texto = crear("div", {}, crear("h2", { textContent: b.titulo }), crear("p", { textContent: b.texto }));
     if (b.puntos.length) texto.append(crear("ul", {}, ...b.puntos.map(t => crear("li", { textContent: t }))));
     $("#identidad").append(crear("article", { className: "revelar" }, texto, crear("img", { src: b.imagen, alt: b.titulo, loading: "lazy" })));
   });
+  });
 
   /* Proceso, testimonios y preguntas */
+  parte(() => {
   C.proceso.forEach(p => $("#proceso").append(crear("li", {}, crear("h3", { textContent: p.titulo }), crear("p", { textContent: p.texto }))));
   C.testimonios.forEach(t => $("#lista-testimonios").append(crear("figure", {},
     crear("blockquote", { textContent: t.texto }), crear("figcaption", {}, crear("strong", { textContent: t.nombre }), crear("span", { textContent: t.empresa })))));
@@ -158,8 +175,10 @@
   C.preguntas.forEach(p => $("#lista-preguntas").append(crear("details", {}, crear("summary", { textContent: p.pregunta }), crear("p", { textContent: p.respuesta }))));
   $("#preguntas").hidden = !C.preguntas.length;
   $("#arriba").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+  });
 
   /* Clientes: carrusel */
+  parte(() => {
   const pista = $("#pista");
   C.clientes.forEach(c => pista.append(crear("div", { className: "cliente" },
     c.logo ? crear("img", { src: c.logo, alt: c.nombre }) : crear("span", { textContent: c.nombre }))));
@@ -178,8 +197,10 @@
     const car = $(".carrusel");
     setInterval(() => { if (!car.matches(":hover, :focus-within") && !document.hidden) girar(1); }, 3500);
   }
+  });
 
   /* Nosotros, redes y datos */
+  parte(() => {
   C.nosotros.forEach(t => $("#txt-nosotros").append(crear("p", { textContent: t })));
   const nombres = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
   Object.entries(nombres).forEach(([clave, nombre]) => {
@@ -195,8 +216,10 @@
   const flot = $("#wsp-flotante");
   flot.innerHTML = marca("whatsapp");
   flot.onclick = e => { e.preventDefault(); abrirWhatsapp(C.mensajeWhatsapp); };
+  });
 
   /* Formulario */
+  parte(() => {
   const form = $("#form");
   const armar = () => {
     const d = Object.fromEntries(new FormData(form));
@@ -207,10 +230,9 @@
     if (form.reportValidity())
       location.href = `mailto:${C.correo}?subject=${encodeURIComponent("Nuevo proyecto")}&body=${encodeURIComponent(armar())}`;
   };
+  });
 
   /* Menú móvil, sección activa y animaciones */
-  const hamb = $("#hamb"), menu = $("#menu");
-  function cerrarMenu() { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); }
   hamb.onclick = () => hamb.setAttribute("aria-expanded", menu.classList.toggle("abierto"));
   $$("#menu a").forEach(a => a.addEventListener("click", cerrarMenu));
   const alDesplazar = () => {
