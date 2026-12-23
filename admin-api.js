@@ -10,6 +10,18 @@ const CONTENIDO = path.join(DATOS, "contenido.json");
 fs.mkdirSync(SUBIDAS, { recursive: true });
 if (!fs.existsSync(CONTENIDO)) fs.copyFileSync(path.join(__dirname, "contenido-inicial.json"), CONTENIDO);
 
+/* Contraseña propia del dueño: se guarda cifrada (scrypt) en el volumen */
+const ARCHIVO_CLAVE = path.join(DATOS, "clave.json");
+const huella = (v, sal) => crypto.scryptSync(String(v), sal, 64);
+const propia = () => (fs.existsSync(ARCHIVO_CLAVE) ? JSON.parse(fs.readFileSync(ARCHIVO_CLAVE)) : null);
+const claveValida = v => {
+  const h = x => crypto.createHash("sha256").update(String(x)).digest();
+  const inicial = CLAVE.length >= 10 && crypto.timingSafeEqual(h(v), h(CLAVE));
+  const p = propia();
+  const delDueno = !!p && crypto.timingSafeEqual(huella(v, p.sal), Buffer.from(p.hash, "hex"));
+  return inicial || delDueno;
+};
+
 const DURACION = 8 * 60 * 60 * 1000;
 const sesiones = new Map(); // token -> vencimiento
 const fallos = new Map();   // ip -> { n, hasta }
@@ -156,13 +168,12 @@ async function api(req, res, ruta) {
   if (req.method !== "GET" && req.headers["x-panel"] !== "1") return responder(res, 403, { error: "Prohibido" });
 
   if (ruta === "/api/login" && req.method === "POST") {
-    if (CLAVE.length < 10) return responder(res, 503, { error: "Define ADMIN_PASSWORD (mínimo 10 caracteres) en el servidor" });
+    if (CLAVE.length < 10 && !propia()) return responder(res, 503, { error: "Define ADMIN_PASSWORD (mínimo 10 caracteres) en el servidor" });
     const ip = String(req.headers["x-real-ip"] || req.socket.remoteAddress);
     const f = fallos.get(ip);
     if (f && f.n >= 5 && f.hasta > Date.now()) return responder(res, 429, { error: "Demasiados intentos. Espera 15 minutos" });
     const { clave } = JSON.parse(await leerCuerpo(req, 2000));
-    const h = v => crypto.createHash("sha256").update(String(v)).digest();
-    if (!crypto.timingSafeEqual(h(clave), h(CLAVE))) {
+    if (!claveValida(clave)) {
       fallos.set(ip, { n: (f && f.hasta > Date.now() ? f.n : 0) + 1, hasta: Date.now() + 15 * 60 * 1000 });
       return responder(res, 401, { error: "Contraseña incorrecta" });
     }
@@ -177,6 +188,15 @@ async function api(req, res, ruta) {
   if (ruta === "/api/logout" && req.method === "POST") {
     sesiones.delete(token(req));
     return responder(res, 200, { ok: true }, { "Set-Cookie": cookie(req, "", 0) });
+  }
+  if (ruta === "/api/clave" && req.method === "POST") {
+    const { actual, nueva } = JSON.parse(await leerCuerpo(req, 2000));
+    if (!claveValida(actual)) return responder(res, 400, { error: "La contraseña actual no es correcta" });
+    if (typeof nueva !== "string" || nueva.length < 10 || nueva.length > 200) return responder(res, 400, { error: "La nueva contraseña necesita al menos 10 caracteres" });
+    const sal = crypto.randomBytes(16).toString("hex");
+    fs.writeFileSync(ARCHIVO_CLAVE, JSON.stringify({ sal, hash: huella(nueva, sal).toString("hex") }), { mode: 0o600 });
+    for (const t of sesiones.keys()) if (t !== token(req)) sesiones.delete(t);
+    return responder(res, 200, { ok: true });
   }
   if (ruta === "/api/contenido" && req.method === "GET") {
     const sinDisco = !!process.env.RAILWAY_ENVIRONMENT && !process.env.RAILWAY_VOLUME_MOUNT_PATH && !process.env.DATA_DIR;

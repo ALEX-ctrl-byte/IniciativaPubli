@@ -10,6 +10,8 @@ Para probarlo en tu computadora:
 - Mac o Linux: `ADMIN_PASSWORD="una-clave-larga" npm start`
 - Windows (PowerShell): `$env:ADMIN_PASSWORD="una-clave-larga"; npm start`
 
+**Contraseña del dueño:** en el panel, sección **Mi contraseña**. La de `ADMIN_PASSWORD` sigue sirviendo como acceso técnico y de recuperación. Para anularla, borra esa variable en Railway (solo después de crear la propia). Si el dueño olvida la suya, se entra con la variable y se crea otra.
+
 Desde el panel se cambian portada, logos, "Nosotros", pasos de trabajo, servicios, trabajos (fotos y videos), clientes, testimonios, preguntas, contacto y redes.
 
 **Videos:** MP4 (recomendado) o WEBM de hasta 80 MB. Ocupan espacio del volumen; para videos largos conviene YouTube y pegar el enlace. Después de editar, pulsa **Guardar cambios**.

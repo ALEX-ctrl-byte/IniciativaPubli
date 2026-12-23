@@ -150,6 +150,26 @@ const SECCIONES = [
     el("div", { className: "item" }, ...redes.map(k => campo(`${k[0].toUpperCase()}${k.slice(1)} (https://…)`, C.redes, k)))]]
 ];
 
+SECCIONES.push(["Mi contraseña", "Crea una contraseña propia para entrar al panel.", () => {
+  const entrada = (rotulo, autocomplete) => {
+    const c = el("input", { type: "password", required: true, autocomplete });
+    return [c, el("label", {}, rotulo, c)];
+  };
+  const [actual, l1] = entrada("Contraseña con la que entraste", "current-password");
+  const [nueva, l2] = entrada("Nueva contraseña (mínimo 10 caracteres)", "new-password");
+  const [repetida, l3] = entrada("Repite la nueva contraseña", "new-password");
+  const form = el("form", { className: "item" }, l1, l2, l3, el("button", { className: "principal", textContent: "Guardar contraseña" }));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (nueva.value !== repetida.value) return avisar("Las contraseñas nuevas no coinciden");
+    try {
+      await pedir("/api/clave", "POST", JSON.stringify({ actual: actual.value, nueva: nueva.value }));
+      form.reset(); avisar("Contraseña creada. Úsala la próxima vez que entres");
+    } catch (err) { avisar(err.message); }
+  };
+  return [form];
+}]);
+
 let activa = 0;
 const ir = i => { activa = i; pintar(); scrollTo(0, 0); };
 function pintar() {
