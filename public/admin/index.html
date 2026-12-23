@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel | Iniciativa Publicidad</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Panel de administración</h1>
+  <label>Contraseña<input type="password" id="clave" required autocomplete="current-password"></label>
+  <button class="principal">Entrar</button>
+</form>
+<div id="panel" hidden>
+  <header><h1>Panel Iniciativa</h1><a href="/" target="_blank">Ver página</a><button type="button" id="salir">Salir</button></header>
+  <p id="alerta" hidden>⚠ Falta el volumen en Railway: lo que guardes se perderá al volver a desplegar.</p>
+  <main id="secciones"></main>
+  <footer><span id="estado">Sin cambios</span><button type="button" id="guardar" class="principal">Guardar cambios</button></footer>
+</div>
+<div id="aviso" role="status"></div>
+<script src="admin.js"></script>
+</body>
+</html>

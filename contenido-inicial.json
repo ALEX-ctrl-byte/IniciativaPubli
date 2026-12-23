@@ -1,0 +1,132 @@
+{
+  "whatsapp": "",
+  "mensajeWhatsapp": "Hola Iniciativa Publicidad, quiero información sobre sus servicios.",
+  "correo": "info@iniciativapubli.com",
+  "ciudad": "La Paz - Bolivia",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=La+Paz+Bolivia",
+  "redes": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": ""
+  },
+  "nosotros": [
+    "En Iniciativa Publicidad convertimos ideas en marcas que se recuerdan. Trabajamos desde La Paz combinando creatividad, diseño y estrategia en cada proyecto.",
+    "Donde otros ven un anuncio, nosotros vemos una historia."
+  ],
+  "servicios": [
+    {
+      "icono": "marca",
+      "titulo": "Diseño de Marca",
+      "texto": "Creamos la identidad que hace reconocible a tu empresa.",
+      "incluye": [
+        "Logotipo e identidad visual",
+        "Manual de marca",
+        "Papelería corporativa"
+      ]
+    },
+    {
+      "icono": "megafono",
+      "titulo": "Diseño publicitario",
+      "texto": "Piezas y campañas que comunican con claridad y venden.",
+      "incluye": [
+        "Campañas publicitarias",
+        "Afiches y volantes",
+        "Material promocional"
+      ]
+    },
+    {
+      "icono": "editorial",
+      "titulo": "Diseño editorial",
+      "texto": "Publicaciones ordenadas, atractivas y fáciles de leer.",
+      "incluye": [
+        "Catálogos y brochures",
+        "Revistas y memorias",
+        "Folletos"
+      ]
+    },
+    {
+      "icono": "caja",
+      "titulo": "Packaging",
+      "texto": "Empaques que destacan y refuerzan tu marca.",
+      "incluye": [
+        "Cajas y bolsas",
+        "Etiquetas",
+        "Vasos y envases"
+      ]
+    },
+    {
+      "icono": "redes",
+      "titulo": "Redes sociales",
+      "texto": "Contenido constante para que tu marca siempre sea visible.",
+      "incluye": [
+        "Diseño de publicaciones",
+        "Historias y portadas",
+        "Plan de contenidos"
+      ]
+    },
+    {
+      "icono": "impresora",
+      "titulo": "Impresión y gran formato",
+      "texto": "Llevamos tu diseño al papel y a la calle.",
+      "incluye": [
+        "Impresión offset y digital",
+        "Banners y gigantografías",
+        "Señalética"
+      ]
+    }
+  ],
+  "trabajos": [
+    {
+      "titulo": "Identidad de marca",
+      "portada": "img/portafolio/identidad.jpg",
+      "imagenes": [
+        "img/portafolio/identidad.jpg"
+      ],
+      "texto": "Logotipo, papelería y aplicaciones con una imagen coherente."
+    },
+    {
+      "titulo": "Packaging",
+      "portada": "img/portafolio/packaging.jpg",
+      "imagenes": [
+        "img/portafolio/packaging.jpg"
+      ],
+      "texto": "Vasos y bolsas que llevan la marca a las manos del cliente."
+    },
+    {
+      "titulo": "Campaña en redes",
+      "portada": "img/portafolio/redes.jpg",
+      "imagenes": [
+        "img/portafolio/redes.jpg"
+      ],
+      "texto": "Piezas digitales para que tu marca esté siempre visible."
+    }
+  ],
+  "clientes": [
+    {
+      "nombre": "Entel",
+      "logo": ""
+    },
+    {
+      "nombre": "BancoSol",
+      "logo": ""
+    },
+    {
+      "nombre": "Tigo",
+      "logo": ""
+    },
+    {
+      "nombre": "YPFB",
+      "logo": ""
+    },
+    {
+      "nombre": "Coca-Cola",
+      "logo": ""
+    }
+  ],
+  "imagenes": {
+    "hero": "img/hero.jpg",
+    "logo": "img/logo.png",
+    "logoPie": "img/logo-footer.png"
+  }
+}

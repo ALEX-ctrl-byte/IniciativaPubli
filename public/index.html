@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciativa Publicidad | Diseñamos ideas que dejan huella</title>
+<meta name="description" content="Agencia de publicidad en La Paz: diseño de marca, publicitario, editorial, packaging, redes sociales e impresión en gran formato.">
+<meta property="og:title" content="Iniciativa Publicidad">
+<meta property="og:description" content="Donde otros ven un anuncio, nosotros vemos una historia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="cabecera" id="cabecera">
+  <div class="cont cab-int">
+    <a href="#inicio" class="logo"><img src="img/logo.png" alt="Iniciativa Publicidad"></a>
+    <nav id="menu" aria-label="Principal">
+      <a href="#inicio" class="activo">Inicio</a>
+      <button type="button" data-abrir="m-nosotros">Nosotros</button>
+      <a href="#servicios">Servicios</a>
+      <a href="#portafolio">Portafolio</a>
+      <button type="button" data-abrir="m-contacto">Contacto</button>
+    </nav>
+    <button type="button" class="btn btn-naranja cta-cab" data-abrir="m-contacto"><svg viewBox="0 0 24 24" class="ic"><path d="M22 2 2 10l7 3 3 7z" fill="currentColor"/></svg>Hablemos de tu proyecto</button>
+    <button type="button" class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-img"><img src="img/hero.jpg" alt="Muestras de diseño de Iniciativa Publicidad"></div>
+    <div class="cont hero-txt">
+      <h1>Diseñamos<br><em>ideas</em> que<br>dejan <em>huella</em></h1>
+      <span class="raya"></span>
+      <p class="lema">Donde otros ven un <strong>Anuncio</strong><br>Nosotros Vemos una <strong>Historia</strong></p>
+      <div class="hero-btns">
+        <a href="#portafolio" class="btn btn-naranja">Ver portafolio <b>›</b></a>
+        <button type="button" class="btn btn-borde" data-abrir="m-contacto"><svg viewBox="0 0 24 24" class="ic linea"><path d="M14 4c3-2 6-1 6-1s1 3-1 6l-6 6-5-5zM8 10H4l3-4h4M14 16v4l4-3v-4M6 15l-3 6 6-3"/></svg>Iniciar un proyecto</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cont" id="servicios" aria-label="Servicios"><div class="servicios" id="lista-servicios"></div></section>
+
+  <section class="cont seccion revelar" id="portafolio">
+    <h2 class="titulo">Nuestros trabajos</h2>
+    <p class="sub">Creatividad, diseño y estrategia en cada proyecto.</p>
+    <div class="trabajos" id="lista-trabajos"></div>
+  </section>
+
+  <section class="banda revelar">
+    <div class="cont banda-int">
+      <h2>Cada marca tiene<br>algo que <em>contar</em></h2>
+      <div class="banda-der">
+        <p>Nosotros te ayudamos a contarla<br>a través del diseño.</p>
+        <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Contáctanos <b>›</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cont seccion clientes revelar" id="clientes">
+    <h2 class="titulo"><span>Nuestros <em>Clientes</em></span></h2>
+    <div class="carrusel">
+      <button type="button" class="flecha" id="cli-ant" aria-label="Anterior">←</button>
+      <div class="pista" id="pista"></div>
+      <button type="button" class="flecha" id="cli-sig" aria-label="Siguiente">→</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont pie-int">
+    <a href="#inicio" class="logo-pie"><img src="img/logo-footer.png" alt="Iniciativa Publicidad"></a>
+    <p class="lema">Donde otros ven un <strong>Anuncio</strong><br>Nosotros Vemos <span class="sub-nar">una <strong class="nar">Historia</strong></span></p>
+    <div class="siguenos"><span>Síguenos en:</span><div id="redes"></div></div>
+    <ul class="datos">
+      <li>✉ <a id="correo"></a></li>
+      <li>⚲ <a id="ciudad" target="_blank" rel="noopener"></a></li>
+    </ul>
+  </div>
+  <div class="franja"></div>
+</footer>
+
+<a class="wsp-flotante" id="wsp-flotante" href="#" aria-label="Escríbenos por WhatsApp"></a>
+
+<dialog id="m-nosotros" aria-labelledby="t-nos">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="m-cuerpo"><h3 id="t-nos">Nosotros</h3><div id="txt-nosotros"></div>
+  <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Hablemos de tu proyecto</button></div>
+</dialog>
+
+<dialog id="m-servicio" aria-labelledby="s-tit">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="m-cuerpo"><div class="s-icono" id="s-ico"></div><h3 id="s-tit"></h3><p id="s-txt"></p><ul id="s-lista"></ul>
+  <button type="button" class="btn btn-naranja" id="s-cotizar">Cotizar este servicio</button></div>
+</dialog>
+
+<dialog id="m-trabajo" class="ancho" aria-labelledby="p-tit">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="galeria"><button type="button" class="flecha izq" id="g-ant" aria-label="Imagen anterior">←</button><img id="p-img" alt=""><button type="button" class="flecha der" id="g-sig" aria-label="Imagen siguiente">→</button></div>
+  <div class="m-cuerpo"><h3 id="p-tit"></h3><p id="p-txt"></p>
+  <button type="button" class="btn btn-naranja" id="p-cotizar">Quiero algo así</button></div>
+</dialog>
+
+<dialog id="m-contacto" aria-labelledby="t-con">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="m-cuerpo">
+    <h3 id="t-con">Hablemos de tu proyecto</h3>
+    <form id="form">
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Servicio<select name="servicio" id="sel-servicio"></select></label>
+      <label>Cuéntanos tu idea<textarea name="mensaje" rows="4" required></textarea></label>
+      <button class="btn btn-wsp" type="submit">Enviar por WhatsApp</button>
+      <button class="enlace" type="button" id="por-correo">o enviar por correo</button>
+    </form>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status"></div>
+<script src="js/iconos-redes.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
