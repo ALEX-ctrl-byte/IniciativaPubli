@@ -166,6 +166,22 @@
   });
   });
 
+  /* Años de trayectoria, con conteo al aparecer */
+  parte(() => {
+    const total = Number(C.anios) || 14;
+    $("#anios-sello").textContent = total;
+    const n = $("#anios");
+    n.textContent = total;
+    if (quieto || !("IntersectionObserver" in window)) return;
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      ob.disconnect();
+      let i = 0;
+      const t = setInterval(() => { n.textContent = ++i; if (i >= total) clearInterval(t); }, 80);
+    }, { threshold: .5 });
+    ob.observe(n);
+  });
+
   /* Proceso, testimonios y preguntas */
   parte(() => {
   C.proceso.forEach(p => $("#proceso").append(crear("li", {}, crear("h3", { textContent: p.titulo }), crear("p", { textContent: p.texto }))));
@@ -175,28 +191,6 @@
   C.preguntas.forEach(p => $("#lista-preguntas").append(crear("details", {}, crear("summary", { textContent: p.pregunta }), crear("p", { textContent: p.respuesta }))));
   $("#preguntas").hidden = !C.preguntas.length;
   $("#arriba").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-  });
-
-  /* Clientes: carrusel */
-  parte(() => {
-  const pista = $("#pista");
-  C.clientes.forEach(c => pista.append(crear("div", { className: "cliente" },
-    c.logo ? crear("img", { src: c.logo, alt: c.nombre }) : crear("span", { textContent: c.nombre }))));
-  const girar = d => {
-    if (!pista.firstElementChild) return;
-    const paso = pista.firstElementChild.offsetWidth;
-    const fin = pista.scrollWidth - pista.clientWidth;
-    let x = pista.scrollLeft + d * paso;
-    if (d > 0 && pista.scrollLeft >= fin - 2) x = 0;
-    if (d < 0 && pista.scrollLeft <= 2) x = fin;
-    pista.scrollTo({ left: x, behavior: "smooth" });
-  };
-  $("#cli-ant").onclick = () => girar(-1);
-  $("#cli-sig").onclick = () => girar(1);
-  if (!quieto) {
-    const car = $(".carrusel");
-    setInterval(() => { if (!car.matches(":hover, :focus-within") && !document.hidden) girar(1); }, 3500);
-  }
   });
 
   /* Nosotros, redes y datos */

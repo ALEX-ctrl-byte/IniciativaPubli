@@ -20,7 +20,25 @@ const VERSION = crypto.createHash("sha1").update(
     .map(f => fs.readFileSync(path.join(__dirname, "public", f))).join("")
 ).digest("hex").slice(0, 10);
 
+// Cabeceras de seguridad para todas las respuestas
+const CSP = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
+  "img-src 'self' data: https://i.ytimg.com", "media-src 'self'",
+  "frame-src https://www.youtube-nocookie.com", "connect-src 'self'",
+  "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"
+].join("; ");
+function seguridad(req, res) {
+  res.setHeader("Content-Security-Policy", CSP);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  // HSTS: solo cuando la visita llega por HTTPS (180 días)
+  if (req.headers["x-forwarded-proto"] === "https") res.setHeader("Strict-Transport-Security", "max-age=15552000");
+}
+
 const servidor = http.createServer((req, res) => {
+  seguridad(req, res);
   if (admin(req, res)) return;
   const fin = (codigo, texto) => { res.writeHead(codigo, { "Content-Type": "text/plain; charset=utf-8" }); res.end(texto); };
   if (req.method !== "GET" && req.method !== "HEAD") return fin(405, "Método no permitido");

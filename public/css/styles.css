@@ -78,15 +78,6 @@ h1{font-size:clamp(44px,6vw,76px);font-weight:900;line-height:.94;letter-spacing
 .banda-der p{font-style:italic;font-size:20px;margin-bottom:12px}
 .banda-der .btn{margin-left:min(200px,30%)}
 
-.carrusel{display:flex;align-items:center;gap:14px;margin-top:20px}
-.pista{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
-.pista::-webkit-scrollbar{display:none}
-.cliente{flex:0 0 20%;display:grid;place-items:center;height:74px;border-left:1px solid #dde0e8;font-size:28px;font-weight:700;padding:0 10px}
-.cliente:first-child{border-left:0}
-.cliente img{max-height:60px}
-.flecha{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #cdd2de;background:#fff;font-size:20px;transition:.2s}
-.flecha:hover{background:var(--naranja);border-color:var(--naranja);color:#fff}
-
 .pie{background:var(--azul);color:#fff}
 .pie-int{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;align-items:center;gap:28px;padding-block:28px}
 .logo-pie img{height:78px}
@@ -149,7 +140,6 @@ textarea{resize:vertical}
   .trabajos{grid-template-columns:1fr}
   .banda-int{grid-template-columns:1fr;gap:20px;padding-bottom:70px}
   .banda-der{padding-left:18px}.banda-der .btn{margin-left:0}
-  .cliente{flex-basis:50%;font-size:20px}
   .pie-int{grid-template-columns:1fr;padding-bottom:80px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -222,4 +212,28 @@ textarea{resize:vertical}
 @media(max-width:760px){
   .identidad article{grid-template-columns:1fr;gap:18px}
   .identidad article:nth-child(even) img{order:0}
+}
+
+/* Trayectoria */
+.sello{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 18px 6px 14px;background:#fff;border-radius:99px;box-shadow:0 4px 16px #0a1c4522;font-weight:700}
+.sello b{font-size:28px;color:var(--naranja);line-height:1}
+.experiencia{margin-top:44px;background:var(--azul);color:#fff}
+.exp-int{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 40px;padding-block:34px}
+.exp-num{display:flex;align-items:baseline;gap:8px;color:var(--naranja);font-weight:900}
+.exp-num b{font-size:110px;line-height:.9;min-width:1.2em;text-align:right}
+.exp-num span{font-size:34px}
+.experiencia h2{font-size:30px;line-height:1.1;margin-bottom:6px}
+.experiencia h2+p{font-size:18px;opacity:.85}
+
+/* Lo que nos mueve */
+.mueve{background:var(--crema);padding-block:48px 8px}
+.mueve .identidad{margin-top:30px}
+.identidad article{background:#fff;border-radius:24px;padding:26px;box-shadow:0 10px 30px #0a1c4514}
+.identidad h2{font-size:42px}
+.identidad p{font-size:23px;line-height:1.4}
+@media(max-width:760px){
+  .exp-int{flex-direction:column;text-align:center}
+  .identidad article{padding:18px}
+  .identidad h2{font-size:32px}
+  .identidad p{font-size:19px}
 }

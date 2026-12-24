@@ -12,7 +12,7 @@ Para probarlo en tu computadora:
 
 **Contraseña del dueño:** en el panel, sección **Mi contraseña**. La de `ADMIN_PASSWORD` sigue sirviendo como acceso técnico y de recuperación. Para anularla, borra esa variable en Railway (solo después de crear la propia). Si el dueño olvida la suya, se entra con la variable y se crea otra.
 
-Desde el panel se cambian portada, logos, "Nosotros", pasos de trabajo, servicios, trabajos (fotos y videos), clientes, testimonios, preguntas, contacto y redes.
+Desde el panel se cambian portada, logos, "Nosotros", pasos de trabajo, servicios, trabajos (fotos y videos), testimonios, preguntas, contacto y redes.
 
 **Videos:** MP4 (recomendado) o WEBM de hasta 80 MB. Ocupan espacio del volumen; para videos largos conviene YouTube y pegar el enlace. Después de editar, pulsa **Guardar cambios**.
 
@@ -20,7 +20,6 @@ Desde el panel se cambian portada, logos, "Nosotros", pasos de trabajo, servicio
 - [ ] WhatsApp y enlaces de redes
 - [ ] Imágenes definitivas (las actuales son recortes del boceto, en baja resolución)
 - [ ] Revisar los textos borrador
-- [ ] Publicar solo clientes reales, con su permiso
 
 ## 4. Desplegar en Railway
 1. Crea un repositorio en GitHub y sube el contenido de esta carpeta (`package.json` debe quedar en la raíz).

@@ -11,7 +11,7 @@
     "youtube": ""
   },
   "nosotros": [
-    "En Iniciativa Publicidad convertimos ideas en marcas que se recuerdan. Trabajamos desde La Paz combinando creatividad, diseño y estrategia en cada proyecto.",
+    "Llevamos 14 años en La Paz convirtiendo ideas en marcas que se recuerdan, combinando creatividad, diseño y estrategia en cada proyecto.",
     "Donde otros ven un anuncio, nosotros vemos una historia."
   ],
   "servicios": [
@@ -105,28 +105,6 @@
       "categoria": "Redes"
     }
   ],
-  "clientes": [
-    {
-      "nombre": "Entel",
-      "logo": ""
-    },
-    {
-      "nombre": "BancoSol",
-      "logo": ""
-    },
-    {
-      "nombre": "Tigo",
-      "logo": ""
-    },
-    {
-      "nombre": "YPFB",
-      "logo": ""
-    },
-    {
-      "nombre": "Coca-Cola",
-      "logo": ""
-    }
-  ],
   "imagenes": {
     "hero": "img/hero.jpg",
     "logo": "img/logo.png",
@@ -172,19 +150,19 @@
   "identidad": [
     {
       "titulo": "Misión",
-      "texto": "Ayudar a las empresas y emprendimientos a contar su historia, con diseño y publicidad creativa que conecte con su público.",
+      "texto": "Escuchar lo que hace única a tu marca y convertirlo en diseño que la gente entiende, siente y recuerda.",
       "puntos": [],
       "imagen": "img/portafolio/identidad.jpg"
     },
     {
       "titulo": "Visión",
-      "texto": "Ser una agencia de referencia en Bolivia por crear marcas que se recuerdan y dejan huella.",
+      "texto": "Que cada empresa y emprendimiento que confía en nosotros tenga una marca capaz de contar su propia historia.",
       "puntos": [],
       "imagen": "img/portafolio/redes.jpg"
     },
     {
       "titulo": "Objetivos",
-      "texto": "Trabajamos cada proyecto con estas metas:",
+      "texto": "Lo que buscamos lograr contigo en cada proyecto:",
       "puntos": [
         "Entender la necesidad de cada cliente",
         "Entregar diseños creativos y de calidad",
@@ -193,5 +171,6 @@
       ],
       "imagen": "img/portafolio/packaging.jpg"
     }
-  ]
+  ],
+  "anios": 14
 }

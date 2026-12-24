@@ -30,7 +30,11 @@ const TIPOS = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "v
 const MAX_VIDEO = 80 * 1024 * 1024; // Cloudflare gratuito limita cada subida a 100 MB
 
 // Completa con los valores iniciales los campos que aún no existan en lo guardado
-const leer = () => ({ ...JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json"))), ...JSON.parse(fs.readFileSync(CONTENIDO)) });
+// Los clientes ya no se publican: se descartan aunque sigan guardados de antes
+const leer = () => {
+  const { clientes, ...c } = { ...JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json"))), ...JSON.parse(fs.readFileSync(CONTENIDO)) };
+  return c;
+};
 
 const responder = (res, codigo, datos, extra = {}) => {
   res.writeHead(codigo, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra });
@@ -84,7 +88,7 @@ const limpiar = c => ({
     const imagenes = lista(t.imagenes, 20).map(medio).filter(Boolean);
     return { categoria: texto(t.categoria, 30).trim(), titulo: texto(t.titulo, 80), texto: texto(t.texto, 600), portada: imagenes[0] || "img/hero.jpg", imagenes: imagenes.length ? imagenes : ["img/hero.jpg"] };
   }),
-  clientes: lista(c.clientes).map(x => ({ nombre: texto(x.nombre, 60), logo: imagen(x.logo) })),
+  anios: Math.min(Math.max(parseInt(c.anios, 10) || 14, 1), 200),
   portadas: lista(c.portadas, 8).map(imagen).filter(Boolean),
   identidad: ["Misión", "Visión", "Objetivos"].map((nombre, i) => {
     const b = c.identidad?.[i] || {};

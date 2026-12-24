@@ -108,7 +108,7 @@ const SECCIONES = [
     if (!C.whatsapp) falta.push("Número de WhatsApp");
     redes.filter(r => !C.redes[r]).forEach(r => falta.push("Enlace de " + r));
     if (!C.testimonios.length) falta.push("Testimonios (la sección se oculta mientras no haya)");
-    return [el("div", { className: "tarjetas" }, tarjeta(C.trabajos.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.clientes.length, "Clientes", 5), tarjeta(C.testimonios.length, "Testimonios", 6)),
+    return [el("div", { className: "tarjetas" }, tarjeta(C.trabajos.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.testimonios.length, "Testimonios", 5)),
       el("div", { className: "item" }, el("strong", { textContent: falta.length ? "Pendiente:" : "Todo completo ✓" }), ...falta.map(t => el("span", { textContent: "• " + t })))];
   }],
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
@@ -116,6 +116,7 @@ const SECCIONES = [
     el("div", { className: "item" }, el("strong", { textContent: "Más imágenes del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)))),
     principal("Logo de arriba", "logo"), principal("Logo del pie (sobre azul)", "logoPie")]],
   ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
+    el("div", { className: "item" }, campo("Años de trayectoria", C, "anios")),
     ...C.identidad.map(b => el("div", { className: "item" }, el("strong", { textContent: b.titulo }),
       campo("Título", b, "titulo"), campo("Texto", b, "texto", "textarea"), lineas("Lista (uno por línea, opcional)", b, "puntos", "\n"),
       el("div", { className: "fotos" }, foto(b.imagen), selector("Cambiar imagen", false, r => (b.imagen = r))))),
@@ -134,10 +135,6 @@ const SECCIONES = [
     el("div", { className: "fotos" }, ...galeria(t.imagenes), selector("+ Subir fotos", true, r => t.imagenes.push(r)), selector("+ Subir video", false, r => t.imagenes.push(r), true)),
     enlaceYoutube(t.imagenes)
   ], "Agregar trabajo", 60)],
-  ["Clientes", "Publica solo clientes reales y con su permiso.", () => coleccion(C.clientes, () => ({ nombre: "Nuevo cliente", logo: "" }), c => [
-    campo("Nombre", c, "nombre"),
-    el("div", { className: "fotos" }, ...(c.logo ? [foto(c.logo, () => (c.logo = ""))] : []), selector("Subir logo", false, r => (c.logo = r)))
-  ], "Agregar cliente", 40)],
   ["Testimonios", "Solo opiniones reales de clientes que autorizaron publicarlas.", () => coleccion(C.testimonios, () => ({ nombre: "", empresa: "", texto: "" }), t => [
     campo("Nombre", t, "nombre"), campo("Empresa o cargo", t, "empresa"), campo("Opinión", t, "texto", "textarea")
   ], "Agregar testimonio", 20)],
