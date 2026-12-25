@@ -124,10 +124,7 @@ const SECCIONES = [
     el("strong", { textContent: "Pasos de trabajo" }),
     ...coleccion(C.proceso, () => ({ titulo: "Nuevo paso", texto: "" }), p => [campo("Título", p, "titulo"), campo("Descripción", p, "texto", "textarea")], "Agregar paso", 8)]],
   ["Servicios", "Cada servicio abre una ventana con su detalle.", () => coleccion(C.servicios, () => ({ icono: "letrero", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
-    const sel = el("select", {}, ...Object.entries(iconos).map(([v, t]) => new Option(t, v)));
-    sel.value = s.icono;
-    sel.onchange = () => { s.icono = sel.value; marcar(); };
-    return [el("div", { className: "fotos" }, foto(s.imagen || `img/serv/${["letrero", "led", "luminaria", "banner", "giganto", "valla", "stand", "isla", "laser"].includes(s.icono) ? s.icono : "letrero"}.jpg`, s.imagen ? () => (s.imagen = "") : null), selector("Cambiar imagen", false, r => (s.imagen = r))), campo("Nombre", s, "titulo"), el("label", {}, "Icono", sel), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
+    return [el("div", { className: "fotos" }, ...(s.imagen ? [foto(s.imagen, () => (s.imagen = ""))] : []), selector("Imagen del detalle (opcional)", false, r => (s.imagen = r))), campo("Nombre", s, "titulo"), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
   }, "Agregar servicio", 24)],
   ["Trabajos", "Fotos y videos. Videos: MP4 o WEBM de hasta 80 MB, o enlace de YouTube.", () => coleccion(C.trabajos, () => ({ titulo: "Nuevo trabajo", categoria: "", texto: "", imagenes: [] }), t => [
     campo("Título (ej. Banner, Letrero LED)", t, "titulo"), campo("Descripción", t, "texto", "textarea"),

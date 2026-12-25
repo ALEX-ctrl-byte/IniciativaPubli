@@ -96,30 +96,33 @@
   if (!quieto && diapos.length > 1) setInterval(() => { if (!document.hidden) mostrar((diapo + 1) % diapos.length); }, 5000);
   });
 
-  /* Servicios: tarjetas con imagen (la del panel o una referencial según el icono) */
+  /* Servicios: lista en columnas que entra desde la izquierda */
   parte(() => {
-    const conImagen = ["letrero", "led", "luminaria", "banner", "giganto", "valla", "stand", "isla", "laser"];
-    C.servicios.forEach(s => {
-      const foto = s.imagen || `img/serv/${conImagen.includes(s.icono) ? s.icono : "letrero"}.jpg`;
-      const b = crear("button", { type: "button", className: "servicio" }, crear("img", { src: foto, alt: "", loading: "lazy" }),
-        crear("span", {}, crear("strong", { textContent: s.titulo }), crear("small", { textContent: "Ver más →" })));
+    const lista = $("#lista-servicios");
+    C.servicios.forEach((s, i) => {
+      const b = crear("button", { type: "button", textContent: s.titulo });
       b.onclick = () => {
-        $("#s-ico").replaceChildren(crear("img", { src: foto, alt: s.titulo }));
+        $("#s-ico").replaceChildren(...(s.imagen ? [crear("img", { src: s.imagen, alt: s.titulo })] : []));
         $("#s-tit").textContent = s.titulo;
         $("#s-txt").textContent = s.texto;
         $("#s-lista").replaceChildren(...s.incluye.map(t => crear("li", { textContent: t })));
         $("#s-cotizar").onclick = () => cotizar(s.titulo);
         abrir("m-servicio");
       };
-      $("#lista-servicios").append(b);
+      const li = crear("li", {}, b);
+      li.style.transitionDelay = `${i * 70}ms`;
+      lista.append(li);
       $("#sel-servicio").append(new Option(s.titulo));
     });
     $("#sel-servicio").append(new Option("Otro"));
-    const mas = crear("button", { type: "button", className: "servicio mas" }, crear("b", { textContent: "+" }), crear("strong", { textContent: "Y mucho más" }), crear("small", { textContent: "Cuéntanos tu idea →" }));
-    mas.onclick = () => cotizar("Otro");
-    $("#lista-servicios").append(mas);
-    const cinta = () => C.servicios.map(s => crear("span", { textContent: s.titulo }));
-    $("#cinta").append(...cinta(), ...cinta());
+    if (quieto || !("IntersectionObserver" in window)) return;
+    lista.classList.add("espera");
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      lista.classList.remove("espera");
+      ob.disconnect();
+    }, { threshold: .2 });
+    ob.observe(lista);
   });
 
   /* Portafolio con fotos y videos */

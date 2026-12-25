@@ -230,25 +230,16 @@ textarea{resize:vertical}
   .identidad p{font-size:19px}
 }
 
-/* Trabajos que realizamos */
-.hacemos{background:radial-gradient(circle at 85% 10%,#23418a,var(--azul) 60%);color:#fff;text-align:center;padding-bottom:54px;overflow:hidden}
-.cinta{background:var(--naranja);overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:900;font-size:19px;text-transform:uppercase}
-.cinta div{display:inline-flex;animation:correr 28s linear infinite}
-.cinta span::after{content:"✦";margin:0 26px}
-@keyframes correr{to{transform:translateX(-50%)}}
-.hacemos h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;line-height:1.05;margin-top:44px}
-.hacemos h2+p{font-size:19px;opacity:.85;margin:8px 0 28px}
-.servicios{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.servicio{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:18px;text-align:left;color:#fff;border:2px solid #ffffff22;transition:transform .3s,box-shadow .3s,border-color .3s}
-.servicio img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.servicio span{position:absolute;inset:auto 0 0;display:grid;gap:2px;padding:50px 14px 14px;background:linear-gradient(#0000,#000d)}
-.servicio strong{font-size:19px;line-height:1.15}
-.servicio small{font-size:14px;color:#ffb35c;font-weight:700}
-.servicio:hover{transform:translateY(-8px);border-color:var(--naranja);box-shadow:0 16px 34px #ff820055}
-.servicio:hover img{transform:scale(1.09)}
-.servicio.mas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(150deg,#ff9a1a,#ff6a00);border-color:#ffb35c;padding:12px}
-.servicio.mas b{font-size:70px;line-height:.9}
-.servicio.mas strong{font-size:26px}.servicio.mas small{color:#fff}
-.s-icono{width:100%}
-.s-icono img{width:100%;height:230px;object-fit:cover;border-radius:12px}
-@media(max-width:860px){.servicios{grid-template-columns:repeat(2,1fr);gap:10px}.servicio strong{font-size:16px}}
+/* Servicios */
+.hacemos{padding-block:48px 44px;overflow:hidden}
+.servicios{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:26px}
+.servicios li{border-bottom:1px solid #dde0e8;transition:opacity .5s ease-out,transform .5s ease-out}
+.servicios.espera li{opacity:0;transform:translateX(-70px)}
+.servicios button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 4px;font-size:20px;font-weight:600;transition:color .2s,padding .2s}
+.servicios button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--naranja)}
+.servicios button:hover{color:var(--naranja);padding-left:10px}
+.y-mas{text-align:center;margin-top:24px;font-size:19px}
+.y-mas button{color:var(--naranja);font-weight:700;text-decoration:underline}
+.s-icono{width:100%}.s-icono:empty{display:none}
+.s-icono img{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
+@media(max-width:760px){.servicios{grid-template-columns:1fr 1fr;column-gap:18px}.servicios button{font-size:16px;gap:10px}}
