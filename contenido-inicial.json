@@ -11,125 +11,149 @@
     "youtube": ""
   },
   "nosotros": [
-    "Llevamos 14 años en La Paz convirtiendo ideas en marcas que se recuerdan, combinando creatividad, diseño y estrategia en cada proyecto.",
+    "Llevamos 14 años en La Paz haciendo que las marcas se vean, con letreros, gigantografías, stands, vallas y mucho más.",
     "Donde otros ven un anuncio, nosotros vemos una historia."
   ],
   "servicios": [
     {
-      "icono": "marca",
-      "titulo": "Diseño de Marca",
-      "texto": "Creamos la identidad que hace reconocible a tu empresa.",
+      "icono": "letrero",
+      "titulo": "Letreros",
+      "texto": "Letreros para que tu negocio se identifique desde la calle.",
       "incluye": [
-        "Logotipo e identidad visual",
-        "Manual de marca",
-        "Papelería corporativa"
+        "Letreros para fachadas",
+        "Diseño con tu marca",
+        "Medidas según tu espacio"
       ]
     },
     {
-      "icono": "megafono",
-      "titulo": "Diseño publicitario",
-      "texto": "Piezas y campañas que comunican con claridad y venden.",
+      "icono": "led",
+      "titulo": "Letreros LED",
+      "texto": "Letreros con luz LED que destacan de día y de noche.",
       "incluye": [
-        "Campañas publicitarias",
-        "Afiches y volantes",
-        "Material promocional"
+        "Diseño con tu marca",
+        "Medidas según tu espacio"
       ]
     },
     {
-      "icono": "editorial",
-      "titulo": "Diseño editorial",
-      "texto": "Publicaciones ordenadas, atractivas y fáciles de leer.",
+      "icono": "luminaria",
+      "titulo": "Luminarias",
+      "texto": "Publicidad iluminada para que tu marca se vea de día y de noche.",
       "incluye": [
-        "Catálogos y brochures",
-        "Revistas y memorias",
-        "Folletos"
+        "Letreros luminosos",
+        "Cajas de luz",
+        "Diseño con tu marca"
       ]
     },
     {
-      "icono": "caja",
-      "titulo": "Packaging",
-      "texto": "Empaques que destacan y refuerzan tu marca.",
+      "icono": "banner",
+      "titulo": "Banners",
+      "texto": "Banners para promociones, eventos y puntos de venta.",
       "incluye": [
-        "Cajas y bolsas",
-        "Etiquetas",
-        "Vasos y envases"
+        "Banners y lonas",
+        "Gigantografías",
+        "Diseño listo para imprimir"
       ]
     },
     {
-      "icono": "redes",
-      "titulo": "Redes sociales",
-      "texto": "Contenido constante para que tu marca siempre sea visible.",
+      "icono": "giganto",
+      "titulo": "Gigantografías",
+      "texto": "Impresiones en gran formato que se ven a distancia.",
       "incluye": [
-        "Diseño de publicaciones",
-        "Historias y portadas",
-        "Plan de contenidos"
+        "Fachadas y paredes",
+        "Eventos y campañas"
       ]
     },
     {
-      "icono": "impresora",
-      "titulo": "Impresión y gran formato",
-      "texto": "Llevamos tu diseño al papel y a la calle.",
+      "icono": "valla",
+      "titulo": "Estructuras de vallas",
+      "texto": "Estructuras para vallas publicitarias.",
       "incluye": [
-        "Impresión offset y digital",
-        "Banners y gigantografías",
-        "Señalética"
+        "Medidas según el lugar",
+        "Para gran formato"
+      ]
+    },
+    {
+      "icono": "stand",
+      "titulo": "Stands publicitarios",
+      "texto": "Stands para ferias, eventos y puntos de venta.",
+      "incluye": [
+        "Diseño con tu marca",
+        "Para ferias y activaciones"
+      ]
+    },
+    {
+      "icono": "isla",
+      "titulo": "Islas publicitarias",
+      "texto": "Islas para exhibir y vender en espacios comerciales.",
+      "incluye": [
+        "Diseño con tu marca",
+        "Medidas según el espacio"
+      ]
+    },
+    {
+      "icono": "laser",
+      "titulo": "Cortes láser",
+      "texto": "Cortes precisos para letras, logotipos y piezas publicitarias.",
+      "incluye": [
+        "Letras y logotipos",
+        "Piezas a medida"
       ]
     }
   ],
   "trabajos": [
     {
-      "titulo": "Identidad de marca",
-      "portada": "img/portafolio/identidad.jpg",
+      "titulo": "Letreros",
+      "categoria": "Letreros",
+      "portada": "img/fisica/letrero.jpg",
       "imagenes": [
-        "img/portafolio/identidad.jpg"
+        "img/fisica/letrero.jpg"
       ],
-      "texto": "Logotipo, papelería y aplicaciones con una imagen coherente.",
-      "categoria": "Marca"
+      "texto": "Tu marca presente en la fachada de tu negocio."
     },
     {
-      "titulo": "Packaging",
-      "portada": "img/portafolio/packaging.jpg",
+      "titulo": "Luminarias",
+      "categoria": "Luminarias",
+      "portada": "img/fisica/luminaria.jpg",
       "imagenes": [
-        "img/portafolio/packaging.jpg"
+        "img/fisica/luminaria.jpg"
       ],
-      "texto": "Vasos y bolsas que llevan la marca a las manos del cliente.",
-      "categoria": "Packaging"
+      "texto": "Publicidad iluminada que se ve también de noche."
     },
     {
-      "titulo": "Campaña en redes",
-      "portada": "img/portafolio/redes.jpg",
+      "titulo": "Banners",
+      "categoria": "Banners",
+      "portada": "img/fisica/banner.jpg",
       "imagenes": [
-        "img/portafolio/redes.jpg"
+        "img/fisica/banner.jpg"
       ],
-      "texto": "Piezas digitales para que tu marca esté siempre visible.",
-      "categoria": "Redes"
+      "texto": "Mensajes grandes y claros para promociones y eventos."
     }
   ],
   "imagenes": {
-    "hero": "img/hero.jpg",
+    "hero": "img/fisica/letrero.jpg",
     "logo": "img/logo.png",
     "logoPie": "img/logo-footer.png"
   },
   "portadas": [
-    "img/portafolio/identidad.jpg",
-    "img/portafolio/packaging.jpg"
+    "img/fisica/luminaria.jpg",
+    "img/fisica/banner.jpg"
   ],
   "proceso": [
     {
       "titulo": "Escuchamos",
-      "texto": "Conocemos tu marca, tu público y lo que quieres lograr."
+      "texto": "Conocemos tu marca, el lugar y lo que necesitas."
     },
     {
       "titulo": "Proponemos",
-      "texto": "Definimos la idea, el alcance y los plazos."
+      "texto": "Definimos formato, medidas, plazo y precio."
     },
     {
-      "titulo": "Diseñamos",
-      "texto": "Creamos las piezas y las ajustamos contigo."
+      "titulo": "Fabricamos",
+      "texto": "Diseñamos y producimos tu pieza."
     },
     {
       "titulo": "Entregamos",
-      "texto": "Recibes los archivos o impresos listos para usar."
+      "texto": "Recibes tu publicidad lista para lucir."
     }
   ],
   "preguntas": [
@@ -139,7 +163,7 @@
     },
     {
       "pregunta": "¿Qué necesito para empezar?",
-      "respuesta": "Cuéntanos tu idea y comparte tu logo o referencias, si ya los tienes."
+      "respuesta": "Cuéntanos qué necesitas, las medidas aproximadas y comparte tu logo, si ya lo tienes."
     },
     {
       "pregunta": "¿Cuánto demora un proyecto?",
@@ -150,26 +174,26 @@
   "identidad": [
     {
       "titulo": "Misión",
-      "texto": "Escuchar lo que hace única a tu marca y convertirlo en diseño que la gente entiende, siente y recuerda.",
+      "texto": "Hacer visibles las marcas de nuestros clientes con banners, luminarias y letreros bien hechos, para que la gente las vea y las recuerde.",
       "puntos": [],
-      "imagen": "img/portafolio/identidad.jpg"
+      "imagen": "img/fisica/letrero.jpg"
     },
     {
       "titulo": "Visión",
-      "texto": "Que cada empresa y emprendimiento que confía en nosotros tenga una marca capaz de contar su propia historia.",
+      "texto": "Ser en La Paz la primera opción de las marcas que quieren hacerse ver.",
       "puntos": [],
-      "imagen": "img/portafolio/redes.jpg"
+      "imagen": "img/fisica/luminaria.jpg"
     },
     {
       "titulo": "Objetivos",
-      "texto": "Lo que buscamos lograr contigo en cada proyecto:",
+      "texto": "Lo que buscamos lograr contigo en cada trabajo:",
       "puntos": [
-        "Entender la necesidad de cada cliente",
-        "Entregar diseños creativos y de calidad",
+        "Aconsejarte el formato y tamaño que más te convienen",
+        "Entregar trabajos resistentes y bien acabados",
         "Cumplir los plazos acordados",
-        "Fortalecer la presencia de cada marca"
+        "Lograr que tu marca se vea"
       ],
-      "imagen": "img/portafolio/packaging.jpg"
+      "imagen": "img/fisica/banner.jpg"
     }
   ],
   "anios": 14

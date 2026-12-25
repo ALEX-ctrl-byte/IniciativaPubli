@@ -96,7 +96,7 @@ const enlaceYoutube = arr => {
   }));
 };
 
-const iconos = { marca: "Pluma", megafono: "Megáfono", editorial: "Documento", caja: "Caja", redes: "Mensaje", impresora: "Impresora" };
+const iconos = { marca: "Pluma", megafono: "Megáfono", editorial: "Documento", caja: "Caja", redes: "Mensaje", impresora: "Impresora", letrero: "Letrero", luminaria: "Luminaria", banner: "Banner", led: "Letrero LED", giganto: "Gigantografía", valla: "Valla", stand: "Stand", isla: "Isla", laser: "Corte láser" };
 const redes = ["facebook", "instagram", "tiktok", "youtube"];
 const principal = (rotulo, clave) => el("div", { className: "item" }, el("strong", { textContent: rotulo }),
   el("div", { className: "fotos" }, foto(C.imagenes[clave]), selector("Cambiar imagen", false, r => (C.imagenes[clave] = r))));
@@ -123,12 +123,12 @@ const SECCIONES = [
     el("div", { className: "item" }, lineas("Párrafos (separados por una línea en blanco)", C, "nosotros", "\n\n")),
     el("strong", { textContent: "Pasos de trabajo" }),
     ...coleccion(C.proceso, () => ({ titulo: "Nuevo paso", texto: "" }), p => [campo("Título", p, "titulo"), campo("Descripción", p, "texto", "textarea")], "Agregar paso", 8)]],
-  ["Servicios", "Cada servicio abre una ventana con su detalle.", () => coleccion(C.servicios, () => ({ icono: "marca", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
+  ["Servicios", "Cada servicio abre una ventana con su detalle.", () => coleccion(C.servicios, () => ({ icono: "letrero", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
     const sel = el("select", {}, ...Object.entries(iconos).map(([v, t]) => new Option(t, v)));
     sel.value = s.icono;
     sel.onchange = () => { s.icono = sel.value; marcar(); };
     return [campo("Nombre", s, "titulo"), el("label", {}, "Icono", sel), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
-  }, "Agregar servicio", 12)],
+  }, "Agregar servicio", 24)],
   ["Trabajos", "Fotos y videos. Videos: MP4 o WEBM de hasta 80 MB, o enlace de YouTube.", () => coleccion(C.trabajos, () => ({ titulo: "Nuevo trabajo", categoria: "", texto: "", imagenes: [] }), t => [
     campo("Título", t, "titulo"), campo("Categoría (crea los filtros: Marca, Video…)", t, "categoria"), campo("Descripción", t, "texto", "textarea"),
     el("strong", { textContent: "Fotos y videos" }),

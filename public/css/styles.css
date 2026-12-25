@@ -46,7 +46,7 @@ h1{font-size:clamp(44px,6vw,76px);font-weight:900;line-height:.94;letter-spacing
 .hero .lema{font-size:clamp(20px,2.1vw,26px);font-style:italic}
 .hero-btns{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
 
-.servicios{position:relative;z-index:2;margin-top:-36px;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border-radius:18px;box-shadow:0 6px 28px #0a1c4520;padding:14px 8px}
+.servicios{position:relative;z-index:2;margin-top:-36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border-radius:18px;box-shadow:0 6px 28px #0a1c4520;padding:14px 8px}
 .servicio{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px;font-weight:600;font-size:15px;border-left:1px solid #dde0e8;transition:transform .2s}
 .servicio:first-child{border-left:0}
 .servicio span{max-width:120px}
@@ -237,3 +237,14 @@ textarea{resize:vertical}
   .identidad h2{font-size:32px}
   .identidad p{font-size:19px}
 }
+
+/* Trabajos que realizamos */
+.caja-serv{position:relative;z-index:2;margin-top:-36px;background:#fff;border-radius:22px;box-shadow:0 8px 32px #0a1c4522;padding:24px 18px}
+.caja-serv h2{text-align:center;font-size:clamp(23px,3vw,32px);font-weight:900;margin-bottom:18px}
+.servicios{margin:0;box-shadow:none;border-radius:0;padding:0;grid-template-columns:repeat(5,1fr);gap:12px}
+.servicio,.servicio:first-child{border:1px solid #e6e8ef;border-radius:14px;padding:18px 8px;justify-content:center;transition:transform .2s,box-shadow .2s,border-color .2s}
+.servicio:hover{transform:translateY(-4px);border-color:var(--naranja);box-shadow:0 10px 22px #0a1c451c}
+.servicio span{max-width:150px}
+.servicio.mas{background:var(--azul);border-color:var(--azul);color:#fff}
+.servicio.mas b{font-size:46px;line-height:1;color:var(--naranja)}
+@media(max-width:860px){.servicios{grid-template-columns:repeat(2,1fr)}.caja-serv{padding:18px 12px}.servicio:nth-child(4){border-left:1px solid #e6e8ef}.servicio.mas{border-color:var(--azul)}}

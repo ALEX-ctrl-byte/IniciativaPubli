@@ -25,14 +25,22 @@ const claveValida = v => {
 const DURACION = 8 * 60 * 60 * 1000;
 const sesiones = new Map(); // token -> vencimiento
 const fallos = new Map();   // ip -> { n, hasta }
-const ICONOS = ["marca", "megafono", "editorial", "caja", "redes", "impresora"];
+const ICONOS = ["marca", "megafono", "editorial", "caja", "redes", "impresora", "letrero", "luminaria", "banner", "led", "giganto", "valla", "stand", "isla", "laser"];
 const TIPOS = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp4: "video/mp4", webm: "video/webm" };
 const MAX_VIDEO = 80 * 1024 * 1024; // Cloudflare gratuito limita cada subida a 100 MB
 
 // Completa con los valores iniciales los campos que aún no existan en lo guardado
+// Compara sin importar el orden de las claves
+const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).filter(n => n !== "portada" && !(n === "categoria" && !x[n])).sort().map(n => [n, x[n]])) : x));
+
 // Los clientes ya no se publican: se descartan aunque sigan guardados de antes
 const leer = () => {
-  const { clientes, ...c } = { ...JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json"))), ...JSON.parse(fs.readFileSync(CONTENIDO)) };
+  const inicial = JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json")));
+  const anteriores = JSON.parse(fs.readFileSync(path.join(__dirname, "anteriores.json")));
+  const { clientes, ...c } = { ...inicial, ...JSON.parse(fs.readFileSync(CONTENIDO)) };
+  // Lo que sigue igual a una versión anterior (nadie lo editó) toma el valor nuevo
+  for (const [k, versiones] of Object.entries(anteriores)) if (versiones.some(v => canon(v) === canon(c[k]))) c[k] = inicial[k];
+  if (c.imagenes?.hero === "img/hero.jpg") c.imagenes.hero = inicial.imagenes.hero;
   return c;
 };
 
@@ -74,12 +82,12 @@ const limpiar = c => ({
   mapa: enlace(c.mapa),
   redes: Object.fromEntries(["facebook", "instagram", "tiktok", "youtube"].map(k => [k, enlace(c.redes?.[k])])),
   imagenes: {
-    hero: imagen(c.imagenes?.hero) || "img/hero.jpg",
+    hero: imagen(c.imagenes?.hero) || "img/fisica/letrero.jpg",
     logo: imagen(c.imagenes?.logo) || "img/logo.png",
     logoPie: imagen(c.imagenes?.logoPie) || "img/logo-footer.png"
   },
   nosotros: lista(c.nosotros, 10).map(t => texto(t, 2000)),
-  servicios: lista(c.servicios, 12).map(s => ({
+  servicios: lista(c.servicios, 24).map(s => ({
     icono: ICONOS.includes(s.icono) ? s.icono : "marca",
     titulo: texto(s.titulo, 60), texto: texto(s.texto, 600),
     incluye: lista(s.incluye, 15).map(t => texto(t, 120))

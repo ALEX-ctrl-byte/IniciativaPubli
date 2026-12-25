@@ -13,6 +13,15 @@
     editorial: '<path d="M13 9h25v29H13zM13 14H8v29h25v-5M19 17h13M19 23h13M19 29h9"/>',
     caja: '<path d="M24 5 42 15v19L24 44 6 34V15zM6 15l18 10 18-10M24 25v19"/>',
     redes: '<path d="M7 9h34v26H24l-9 8v-8H7z"/><path d="M24 29c-13-8-4-17 0-10 4-7 13 2 0 10z"/>',
+    letrero: '<path d="M6 10h36v18H6zM13 19h22M14 28v14M34 28v14M9 42h30"/>',
+    luminaria: '<path d="M11 16h26v18H11zM24 5v6M9 7l5 5M39 7l-5 5M17 25h14M24 34v9M16 43h16"/>',
+    banner: '<path d="M8 8h32M12 8v28l12-6 12 6V8M18 16h12M18 22h12"/>',
+    led: '<path d="M6 14h36v20H6zM13 20h.1M21 20h.1M29 20h.1M35 20h.1M13 28h.1M21 28h.1M29 28h.1M35 28h.1M24 8V4M10 9 7 6M38 9l3-3"/>',
+    giganto: '<path d="M5 8h38v28H5zM5 31l12-12 9 9 6-6 11 11M32 15h.1M14 36v7M34 36v7"/>',
+    valla: '<path d="M5 8h38v20H5zM14 28v15M34 28v15M14 31l20 10M34 31 14 41"/>',
+    stand: '<path d="M6 17 10 7h28l4 10zM10 17v12M38 17v12M9 29h30v14H9zM9 36h30"/>',
+    isla: '<path d="M16 6h16v10H16zM24 16v10M8 26h32l-3 17H11zM16 33h16"/>',
+    laser: '<path d="M18 5h12v12l-6 7-6-7zM24 24v10M17 31l4 3M31 31l-4 3M6 40h36M24 37v3"/>',
     impresora: '<path d="M13 18V6h22v12M13 34H6V18h36v16h-7M13 28h22v15H13zM18 34h12M18 38h12"/>'
   };
   const icono = n => `<svg viewBox="0 0 48 48" class="linea" aria-hidden="true">${ICONOS[n] || ""}</svg>`;
@@ -103,6 +112,13 @@
     $("#sel-servicio").append(new Option(s.titulo));
   });
   $("#sel-servicio").append(new Option("Otro"));
+  });
+
+  /* Tarjeta final: hay más trabajos de los que se listan */
+  parte(() => {
+    const mas = crear("button", { type: "button", className: "servicio mas" }, crear("b", { textContent: "+" }), crear("span", { textContent: "Y mucho más: consúltanos" }));
+    mas.onclick = () => cotizar("Otro");
+    $("#lista-servicios").append(mas);
   });
 
   /* Portafolio con fotos y videos */
