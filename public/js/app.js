@@ -96,29 +96,30 @@
   if (!quieto && diapos.length > 1) setInterval(() => { if (!document.hidden) mostrar((diapo + 1) % diapos.length); }, 5000);
   });
 
-  /* Servicios */
+  /* Servicios: tarjetas con imagen (la del panel o una referencial según el icono) */
   parte(() => {
-  C.servicios.forEach(s => {
-    const b = crear("button", { type: "button", className: "servicio", innerHTML: icono(s.icono) }, crear("span", { textContent: s.titulo }));
-    b.onclick = () => {
-      $("#s-ico").innerHTML = icono(s.icono);
-      $("#s-tit").textContent = s.titulo;
-      $("#s-txt").textContent = s.texto;
-      $("#s-lista").replaceChildren(...s.incluye.map(t => crear("li", { textContent: t })));
-      $("#s-cotizar").onclick = () => cotizar(s.titulo);
-      abrir("m-servicio");
-    };
-    $("#lista-servicios").append(b);
-    $("#sel-servicio").append(new Option(s.titulo));
-  });
-  $("#sel-servicio").append(new Option("Otro"));
-  });
-
-  /* Tarjeta final: hay más trabajos de los que se listan */
-  parte(() => {
-    const mas = crear("button", { type: "button", className: "servicio mas" }, crear("b", { textContent: "+" }), crear("span", { textContent: "Y mucho más: consúltanos" }));
+    const conImagen = ["letrero", "led", "luminaria", "banner", "giganto", "valla", "stand", "isla", "laser"];
+    C.servicios.forEach(s => {
+      const foto = s.imagen || `img/serv/${conImagen.includes(s.icono) ? s.icono : "letrero"}.jpg`;
+      const b = crear("button", { type: "button", className: "servicio" }, crear("img", { src: foto, alt: "", loading: "lazy" }),
+        crear("span", {}, crear("strong", { textContent: s.titulo }), crear("small", { textContent: "Ver más →" })));
+      b.onclick = () => {
+        $("#s-ico").replaceChildren(crear("img", { src: foto, alt: s.titulo }));
+        $("#s-tit").textContent = s.titulo;
+        $("#s-txt").textContent = s.texto;
+        $("#s-lista").replaceChildren(...s.incluye.map(t => crear("li", { textContent: t })));
+        $("#s-cotizar").onclick = () => cotizar(s.titulo);
+        abrir("m-servicio");
+      };
+      $("#lista-servicios").append(b);
+      $("#sel-servicio").append(new Option(s.titulo));
+    });
+    $("#sel-servicio").append(new Option("Otro"));
+    const mas = crear("button", { type: "button", className: "servicio mas" }, crear("b", { textContent: "+" }), crear("strong", { textContent: "Y mucho más" }), crear("small", { textContent: "Cuéntanos tu idea →" }));
     mas.onclick = () => cotizar("Otro");
     $("#lista-servicios").append(mas);
+    const cinta = () => C.servicios.map(s => crear("span", { textContent: s.titulo }));
+    $("#cinta").append(...cinta(), ...cinta());
   });
 
   /* Portafolio con fotos y videos */
@@ -145,7 +146,6 @@
     const b = crear("button", { type: "button", className: "trabajo" }, M.miniatura(portada),
       crear("span", {}, crear("i"), t.titulo, crear("b", { textContent: "→" })));
     if (t.imagenes.some(M.esVideo)) b.append(crear("u", { textContent: "▶ Video" }));
-    b.dataset.cat = t.categoria || "";
     b.onclick = () => {
       actual = t; indice = 0;
       $("#p-mini").replaceChildren(...(t.imagenes.length > 1 ? t.imagenes.map((r, i) => {
@@ -157,19 +157,13 @@
       pintar();
       $("#p-tit").textContent = t.titulo;
       $("#p-txt").textContent = t.texto;
-      $("#p-cotizar").onclick = () => cotizar(C.servicios.find(s => t.titulo.toLowerCase().includes(s.titulo.toLowerCase()))?.titulo);
+      $("#p-cotizar").onclick = () => {
+        cotizar(C.servicios.find(s => s.titulo.toLowerCase() === t.titulo.toLowerCase())?.titulo || "Otro");
+        form.elements.mensaje.value = `Quiero algo así: ${t.titulo}.`;
+      };
       abrir("m-trabajo");
     };
     $("#lista-trabajos").append(b);
-  });
-  const categorias = [...new Set(C.trabajos.map(t => t.categoria).filter(Boolean))];
-  if (categorias.length > 1) ["Todos", ...categorias].forEach((nombre, i) => {
-    const f = crear("button", { type: "button", textContent: nombre, className: i ? "" : "ver" });
-    f.onclick = () => {
-      $$("#filtros button").forEach(x => x.classList.toggle("ver", x === f));
-      $$(".trabajo").forEach(t => (t.hidden = i > 0 && t.dataset.cat !== nombre));
-    };
-    $("#filtros").append(f);
   });
   });
 

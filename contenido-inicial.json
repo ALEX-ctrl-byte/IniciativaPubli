@@ -103,7 +103,7 @@
   "trabajos": [
     {
       "titulo": "Letreros",
-      "categoria": "Letreros",
+      "categoria": "",
       "portada": "img/fisica/letrero.jpg",
       "imagenes": [
         "img/fisica/letrero.jpg"
@@ -112,7 +112,7 @@
     },
     {
       "titulo": "Luminarias",
-      "categoria": "Luminarias",
+      "categoria": "",
       "portada": "img/fisica/luminaria.jpg",
       "imagenes": [
         "img/fisica/luminaria.jpg"
@@ -121,7 +121,7 @@
     },
     {
       "titulo": "Banners",
-      "categoria": "Banners",
+      "categoria": "",
       "portada": "img/fisica/banner.jpg",
       "imagenes": [
         "img/fisica/banner.jpg"

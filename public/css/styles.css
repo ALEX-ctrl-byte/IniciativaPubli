@@ -46,12 +46,6 @@ h1{font-size:clamp(44px,6vw,76px);font-weight:900;line-height:.94;letter-spacing
 .hero .lema{font-size:clamp(20px,2.1vw,26px);font-style:italic}
 .hero-btns{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
 
-.servicios{position:relative;z-index:2;margin-top:-36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:#fff;border-radius:18px;box-shadow:0 6px 28px #0a1c4520;padding:14px 8px}
-.servicio{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 6px;font-weight:600;font-size:15px;border-left:1px solid #dde0e8;transition:transform .2s}
-.servicio:first-child{border-left:0}
-.servicio span{max-width:120px}
-.servicio svg{width:46px;height:46px;color:var(--naranja);transition:transform .25s}
-.servicio:hover svg{transform:scale(1.15) rotate(-4deg)}
 
 .seccion{padding-block:34px}
 .titulo{display:flex;align-items:center;justify-content:center;gap:18px;font-size:clamp(26px,3.4vw,36px);white-space:nowrap}
@@ -135,8 +129,6 @@ textarea{resize:vertical}
   .hero-img{position:static;width:100%}
   .hero-img img{height:auto;-webkit-mask-image:none;mask-image:none}
   .hero-txt{padding-block:26px 64px}
-  .servicios{grid-template-columns:repeat(3,1fr);row-gap:10px}
-  .servicio:nth-child(4){border-left:0}
   .trabajos{grid-template-columns:1fr}
   .banda-int{grid-template-columns:1fr;gap:20px;padding-bottom:70px}
   .banda-der{padding-left:18px}.banda-der .btn{margin-left:0}
@@ -239,12 +231,24 @@ textarea{resize:vertical}
 }
 
 /* Trabajos que realizamos */
-.caja-serv{position:relative;z-index:2;margin-top:-36px;background:#fff;border-radius:22px;box-shadow:0 8px 32px #0a1c4522;padding:24px 18px}
-.caja-serv h2{text-align:center;font-size:clamp(23px,3vw,32px);font-weight:900;margin-bottom:18px}
-.servicios{margin:0;box-shadow:none;border-radius:0;padding:0;grid-template-columns:repeat(5,1fr);gap:12px}
-.servicio,.servicio:first-child{border:1px solid #e6e8ef;border-radius:14px;padding:18px 8px;justify-content:center;transition:transform .2s,box-shadow .2s,border-color .2s}
-.servicio:hover{transform:translateY(-4px);border-color:var(--naranja);box-shadow:0 10px 22px #0a1c451c}
-.servicio span{max-width:150px}
-.servicio.mas{background:var(--azul);border-color:var(--azul);color:#fff}
-.servicio.mas b{font-size:46px;line-height:1;color:var(--naranja)}
-@media(max-width:860px){.servicios{grid-template-columns:repeat(2,1fr)}.caja-serv{padding:18px 12px}.servicio:nth-child(4){border-left:1px solid #e6e8ef}.servicio.mas{border-color:var(--azul)}}
+.hacemos{background:radial-gradient(circle at 85% 10%,#23418a,var(--azul) 60%);color:#fff;text-align:center;padding-bottom:54px;overflow:hidden}
+.cinta{background:var(--naranja);overflow:hidden;white-space:nowrap;padding:11px 0;font-weight:900;font-size:19px;text-transform:uppercase}
+.cinta div{display:inline-flex;animation:correr 28s linear infinite}
+.cinta span::after{content:"✦";margin:0 26px}
+@keyframes correr{to{transform:translateX(-50%)}}
+.hacemos h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;line-height:1.05;margin-top:44px}
+.hacemos h2+p{font-size:19px;opacity:.85;margin:8px 0 28px}
+.servicios{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.servicio{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:18px;text-align:left;color:#fff;border:2px solid #ffffff22;transition:transform .3s,box-shadow .3s,border-color .3s}
+.servicio img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.servicio span{position:absolute;inset:auto 0 0;display:grid;gap:2px;padding:50px 14px 14px;background:linear-gradient(#0000,#000d)}
+.servicio strong{font-size:19px;line-height:1.15}
+.servicio small{font-size:14px;color:#ffb35c;font-weight:700}
+.servicio:hover{transform:translateY(-8px);border-color:var(--naranja);box-shadow:0 16px 34px #ff820055}
+.servicio:hover img{transform:scale(1.09)}
+.servicio.mas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:linear-gradient(150deg,#ff9a1a,#ff6a00);border-color:#ffb35c;padding:12px}
+.servicio.mas b{font-size:70px;line-height:.9}
+.servicio.mas strong{font-size:26px}.servicio.mas small{color:#fff}
+.s-icono{width:100%}
+.s-icono img{width:100%;height:230px;object-fit:cover;border-radius:12px}
+@media(max-width:860px){.servicios{grid-template-columns:repeat(2,1fr);gap:10px}.servicio strong{font-size:16px}}
