@@ -260,3 +260,17 @@ textarea{resize:vertical}
 /* Trabajos sobre azul noche */
 #portafolio{background:#07122e;color:#fff;box-shadow:0 0 0 100vmax #07122e;clip-path:inset(0 -100vmax);padding-block:48px}
 .trabajo{border:1px solid #ffffff2e}
+
+/* Logo animado */
+.logo{position:relative;display:block;flex:none;width:clamp(200px,20vw,256px)}
+.logo img,.cab-int .logo img{width:100%;height:auto}
+.logo .pieza{position:absolute;inset:0;visibility:hidden}
+.logo.por-piezas img:not(.pieza){visibility:hidden}
+.logo.por-piezas .pieza{visibility:visible}
+.logo.animar .iniciativa{animation:logo-baja .8s cubic-bezier(.2,.8,.3,1.15) both}
+.logo.animar .publicidad{animation:logo-sube .8s .55s cubic-bezier(.2,.8,.3,1.15) both}
+.logo.animar .simbolo{transform-origin:12.2% 54.8%;animation:logo-gira 1.1s 1.1s cubic-bezier(.2,.75,.25,1.1) both}
+@keyframes logo-baja{from{opacity:0;transform:translateY(-130%)}}
+@keyframes logo-sube{from{opacity:0;transform:translateY(130%)}}
+@keyframes logo-gira{0%{opacity:0;transform:translateX(-90%) rotate(-540deg)}30%{opacity:1}}
+@media(max-width:760px){.logo{width:190px}}

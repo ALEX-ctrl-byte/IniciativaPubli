@@ -76,6 +76,30 @@
   $(".logo-pie img").src = C.imagenes.logoPie;
   });
 
+  /* Logo animado: se arma por piezas al estar en Inicio */
+  parte(() => {
+    // Solo con el logo original; si suben otro desde el panel se muestra quieto
+    if (C.imagenes.logo !== "img/logo.png" || quieto) return;
+    const logo = $(".logo");
+    ["simbolo", "iniciativa", "publicidad"].forEach(n => logo.append(crear("img", { src: `img/logo-${n}.png`, alt: "", className: `pieza ${n}` })));
+    const piezas = $$(".pieza", logo);
+    let fuera = false;
+    const animar = () => {
+      logo.classList.remove("animar");
+      void logo.offsetWidth; // reinicia la animación
+      logo.classList.add("animar");
+    };
+    // El logo completo queda como respaldo hasta que las tres piezas cargan
+    Promise.all(piezas.map(p => p.decode())).then(() => {
+      logo.classList.add("por-piezas");
+      if (scrollY < 80) animar();
+      addEventListener("scroll", () => {
+        if (scrollY > 300) fuera = true;
+        else if (scrollY < 20 && fuera) { fuera = false; animar(); }
+      }, { passive: true });
+    }).catch(() => {});
+  });
+
   /* Portada en carrusel */
   parte(() => {
   const diapos = [C.imagenes.hero, ...C.portadas];
