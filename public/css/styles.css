@@ -243,3 +243,16 @@ textarea{resize:vertical}
 .s-icono{width:100%}.s-icono:empty{display:none}
 .s-icono img{width:100%;max-height:230px;object-fit:cover;border-radius:12px}
 @media(max-width:760px){.servicios{grid-template-columns:1fr 1fr;column-gap:18px}.servicios button{font-size:16px;gap:10px}}
+
+/* Sobre nosotros y pasos de trabajo */
+.intro{max-width:780px;text-align:center;padding-block:48px 30px}
+.intro .sub{font-size:20px;font-weight:700;margin:6px 0 14px}
+.bloque-azul{background:var(--azul);color:#fff;padding-top:44px}
+.bloque-azul .proceso{grid-template-columns:repeat(4,1fr)}
+.proceso li,.proceso li:hover{background:#ffffff12;transition:opacity .6s ease-out,transform .6s ease-out}
+.proceso li:hover{box-shadow:none;transform:none}
+.proceso.espera li{opacity:0;transform:translateY(40px)}
+.bloque-azul .experiencia{margin:34px 0 0;border-top:1px solid #ffffff2a}
+.mueve{padding-block:48px 8px}
+@media(max-width:860px){.bloque-azul .proceso{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bloque-azul .proceso{grid-template-columns:1fr}}

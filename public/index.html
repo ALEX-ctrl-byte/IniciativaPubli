@@ -18,8 +18,8 @@
     <nav id="menu" aria-label="Principal">
       <a href="#inicio" class="activo">Inicio</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#servicios">Servicios</a>
       <a href="#portafolio">Portafolio</a>
+      <a href="#servicios">Servicios</a>
       <button type="button" data-abrir="m-contacto">Contacto</button>
     </nav>
     <button type="button" class="btn btn-naranja cta-cab" data-abrir="m-contacto"><svg viewBox="0 0 24 24" class="ic"><path d="M22 2 2 10l7 3 3 7z" fill="currentColor"/></svg>Hablemos de tu proyecto</button>
@@ -43,20 +43,24 @@
     </div>
   </section>
 
-  <section class="cont hacemos" id="servicios">
-    <h2 class="titulo"><span>Nuestros <em>servicios</em></span></h2>
-    <ul class="servicios" id="lista-servicios"></ul>
-    <p class="y-mas">Y mucho más. <button type="button" data-abrir="m-contacto">Consúltanos</button></p>
-  </section>
-
-  <section class="experiencia revelar" id="nosotros">
-    <div class="cont exp-int">
+  <section class="quienes" id="nosotros">
+    <div class="cont intro revelar">
+      <h2 class="titulo"><span>Sobre <em>nosotros</em></span></h2>
+      <p class="sub">Quiénes somos</p>
+      <div id="txt-nosotros"></div>
+    </div>
+    <div class="bloque-azul">
+      <ol class="cont proceso" id="proceso"></ol>
+      <div class="experiencia">
+        <div class="cont exp-int">
       <p class="exp-num"><b id="anios">14</b><span>años</span></p>
       <div>
         <h2>Haciendo visibles las marcas</h2>
         <p>Letreros, gigantografías, stands y mucho más.</p>
       </div>
       <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Cuéntanos la tuya <b>›</b></button>
+    </div>
+      </div>
     </div>
   </section>
 
@@ -67,19 +71,16 @@
     </div>
   </section>
 
-  <section class="cont seccion nosotros revelar">
-    <div>
-      <h2 class="titulo"><span>Sobre <em>nosotros</em></span></h2>
-      <div id="txt-nosotros"></div>
-      <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Trabajemos juntos <b>›</b></button>
-    </div>
-    <ol class="proceso" id="proceso"></ol>
-  </section>
-
   <section class="cont seccion revelar" id="portafolio">
     <h2 class="titulo"><span>Nuestro <em>trabajo</em></span></h2>
     <p class="sub">Publicidad que se ve.</p>
     <div class="trabajos" id="lista-trabajos"></div>
+  </section>
+
+  <section class="cont hacemos" id="servicios">
+    <h2 class="titulo"><span>Nuestros <em>servicios</em></span></h2>
+    <ul class="servicios" id="lista-servicios"></ul>
+    <p class="y-mas">Y mucho más. <button type="button" data-abrir="m-contacto">Consúltanos</button></p>
   </section>
 
   <section class="banda revelar">

@@ -197,7 +197,22 @@
 
   /* Proceso, testimonios y preguntas */
   parte(() => {
-  C.proceso.forEach(p => $("#proceso").append(crear("li", {}, crear("h3", { textContent: p.titulo }), crear("p", { textContent: p.texto }))));
+  const pasos = $("#proceso");
+  C.proceso.forEach((p, i) => {
+    const li = crear("li", {}, crear("h3", { textContent: p.titulo }), crear("p", { textContent: p.texto }));
+    li.style.transitionDelay = `${i * 450}ms`;
+    pasos.append(li);
+  });
+  // Los pasos aparecen uno por uno al llegar a la sección
+  if (!quieto && "IntersectionObserver" in window) {
+    pasos.classList.add("espera");
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      pasos.classList.remove("espera");
+      ob.disconnect();
+    }, { threshold: .3 });
+    ob.observe(pasos);
+  }
   C.testimonios.forEach(t => $("#lista-testimonios").append(crear("figure", {},
     crear("blockquote", { textContent: t.texto }), crear("figcaption", {}, crear("strong", { textContent: t.nombre }), crear("span", { textContent: t.empresa })))));
   $("#testimonios").hidden = !C.testimonios.length;
@@ -246,7 +261,7 @@
     $("#cabecera").classList.toggle("sombra", scrollY > 10);
     let id = "inicio";
     $("#arriba").hidden = scrollY < 600;
-    ["servicios", "nosotros", "portafolio"].forEach(s => { if ($("#" + s).getBoundingClientRect().top < innerHeight * .4) id = s; });
+    ["nosotros", "portafolio", "servicios"].forEach(s => { if ($("#" + s).getBoundingClientRect().top < innerHeight * .4) id = s; });
     $$("#menu a").forEach(a => a.classList.toggle("activo", a.hash === "#" + id));
   };
   addEventListener("scroll", alDesplazar, { passive: true });
