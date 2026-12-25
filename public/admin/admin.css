@@ -45,3 +45,8 @@ footer{position:sticky;bottom:0;display:flex;align-items:center;justify-content:
   aside nav{order:3;display:flex;overflow-x:auto;width:100%;margin:0;white-space:nowrap}
   aside strong br{display:none}aside strong{margin-right:auto}
 }
+
+/* Fondo azul noche para que resalten las imágenes */
+[data-s="Portada y logos"] .item:not(.clara) .fotos,[data-s="Trabajos"] .fotos{background:#07122e;padding:14px;border-radius:12px}
+[data-s="Portada y logos"] .item:not(.clara) .foto>*:first-child,[data-s="Trabajos"] .foto>*:first-child{background:#07122e;border:1px solid #ffffff33}
+.clara .foto img{background:#fff}

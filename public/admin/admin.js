@@ -114,7 +114,7 @@ const SECCIONES = [
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
     principal("Primera imagen de la portada", "hero"),
     el("div", { className: "item" }, el("strong", { textContent: "Más imágenes del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)))),
-    principal("Logo de arriba", "logo"), principal("Logo del pie (sobre azul)", "logoPie")]],
+    Object.assign(principal("Logo de arriba", "logo"), { className: "item clara" }), principal("Logo del pie (sobre azul)", "logoPie")]],
   ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
     el("div", { className: "item" }, campo("Años de trayectoria", C, "anios")),
     ...C.identidad.map(b => el("div", { className: "item" }, el("strong", { textContent: b.titulo }),
@@ -171,6 +171,7 @@ function pintar() {
   $("#menu").replaceChildren(...SECCIONES.map(([t], i) => boton(t, () => ir(i), { className: i === activa ? "ver" : "" })));
   $("#titulo").textContent = titulo;
   $("#ayuda").textContent = ayuda;
+  $("#seccion").dataset.s = titulo;
   $("#seccion").replaceChildren(...dibujar());
 }
 

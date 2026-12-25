@@ -256,3 +256,7 @@ textarea{resize:vertical}
 .mueve{padding-block:48px 8px}
 @media(max-width:860px){.bloque-azul .proceso{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bloque-azul .proceso{grid-template-columns:1fr}}
+
+/* Trabajos sobre azul noche */
+#portafolio{background:#07122e;color:#fff;box-shadow:0 0 0 100vmax #07122e;clip-path:inset(0 -100vmax);padding-block:48px}
+.trabajo{border:1px solid #ffffff2e}
