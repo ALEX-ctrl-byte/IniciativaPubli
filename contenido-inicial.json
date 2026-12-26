@@ -130,13 +130,13 @@
     }
   ],
   "imagenes": {
-    "hero": "img/fisica/letrero.jpg",
+    "hero": "img/portada/portada.jpg",
     "logo": "img/logo.png",
     "logoPie": "img/logo-footer.png"
   },
   "portadas": [
-    "img/fisica/luminaria.jpg",
-    "img/fisica/banner.jpg"
+    "img/portada/letras.mp4",
+    "img/portada/impresion.mp4"
   ],
   "proceso": [
     {

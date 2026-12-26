@@ -100,24 +100,49 @@
     }).catch(() => {});
   });
 
-  /* Portada en carrusel */
+  /* Portada en carrusel: imágenes y videos */
   parte(() => {
-  const diapos = [C.imagenes.hero, ...C.portadas];
-  let diapo = 0;
-  $("#diapos").replaceChildren();
-  diapos.forEach((ruta, i) => {
-    $("#diapos").append(crear("img", { src: ruta, alt: i ? "" : "Trabajos de Iniciativa Publicidad", className: i ? "" : "ver" }));
-    const p = crear("button", { type: "button", className: i ? "" : "ver" });
-    p.setAttribute("aria-label", `Imagen ${i + 1}`);
-    p.onclick = () => mostrar(i);
-    if (diapos.length > 1) $("#puntos").append(p);
-  });
-  const mostrar = i => {
-    diapo = i;
-    $$("#diapos img").forEach((n, k) => n.classList.toggle("ver", k === i));
-    $$("#puntos button").forEach((n, k) => n.classList.toggle("ver", k === i));
-  };
-  if (!quieto && diapos.length > 1) setInterval(() => { if (!document.hidden) mostrar((diapo + 1) % diapos.length); }, 5000);
+    const rutas = [C.imagenes.hero, ...C.portadas];
+    const caja = $("#diapos"), puntos = $("#puntos");
+    caja.replaceChildren();
+    const nodos = rutas.map((ruta, i) => {
+      let n;
+      if (/\.(mp4|webm)$/.test(ruta)) {
+        n = crear("video", { src: ruta, muted: true, playsInline: true, preload: "metadata", controls: quieto });
+        if (ruta.startsWith("img/portada/")) n.poster = ruta.replace(/mp4$/, "jpg");
+        // Los videos verticales se muestran completos, sin recortarlos
+        n.addEventListener("loadedmetadata", () => n.classList.toggle("vertical", n.videoHeight > n.videoWidth));
+      } else n = crear("img", { src: ruta, alt: i ? "" : "Trabajos de Iniciativa Publicidad" });
+      caja.append(n);
+      return n;
+    });
+    let actual = 0, reloj;
+    const mostrar = i => {
+      clearTimeout(reloj);
+      actual = i;
+      nodos.forEach((n, k) => {
+        n.classList.toggle("ver", k === i);
+        if (n.tagName === "VIDEO" && k !== i) n.pause();
+      });
+      $$("button", puntos).forEach((b, k) => b.classList.toggle("ver", k === i));
+      if (quieto) return;
+      const n = nodos[i];
+      let espera = 5000;
+      if (n.tagName === "VIDEO") {
+        n.currentTime = 0;
+        n.play().catch(() => {});
+        espera = Math.min(Math.max((n.duration || 8) * 1000, 6000), 15000);
+        n.loop = true; // los videos cortos se repiten hasta que pasa la diapositiva
+      }
+      if (rutas.length > 1) reloj = setTimeout(() => mostrar((actual + 1) % rutas.length), espera);
+    };
+    if (rutas.length > 1) rutas.forEach((_, i) => {
+      const p = crear("button", { type: "button" });
+      p.setAttribute("aria-label", `Diapositiva ${i + 1}`);
+      p.onclick = () => mostrar(i);
+      puntos.append(p);
+    });
+    mostrar(0);
   });
 
   /* Servicios: lista en columnas que entra desde la izquierda */

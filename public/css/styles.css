@@ -274,3 +274,10 @@ textarea{resize:vertical}
 @keyframes logo-sube{from{opacity:0;transform:translateY(130%)}}
 @keyframes logo-gira{0%{opacity:0;transform:translateX(-90%) rotate(-540deg)}30%{opacity:1}}
 @media(max-width:760px){.logo{width:190px}}
+
+/* Portada con videos */
+.hero-img{background:#07122e}
+.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none}
+.hero-img video[controls].ver{pointer-events:auto}
+.hero-img video.vertical{object-fit:contain}
+.hero-img video.ver{opacity:1}

@@ -113,7 +113,7 @@ const SECCIONES = [
   }],
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
     principal("Primera imagen de la portada", "hero"),
-    el("div", { className: "item" }, el("strong", { textContent: "Más imágenes del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)))),
+    el("div", { className: "item" }, el("strong", { textContent: "Más imágenes y videos del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)), selector("+ Subir video", false, r => C.portadas.push(r), true))),
     Object.assign(principal("Logo de arriba", "logo"), { className: "item clara" }), principal("Logo del pie (sobre azul)", "logoPie")]],
   ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
     el("div", { className: "item" }, campo("Años de trayectoria", C, "anios")),

@@ -54,7 +54,7 @@ const leer = () => {
   const { clientes, ...c } = { ...inicial, ...JSON.parse(fs.readFileSync(CONTENIDO)) };
   // Lo que sigue igual a una versión anterior (nadie lo editó) toma el valor nuevo
   for (const [k, versiones] of Object.entries(anteriores)) if (versiones.some(v => canon(v) === canon(c[k]))) c[k] = inicial[k];
-  if (c.imagenes?.hero === "img/hero.jpg") c.imagenes.hero = inicial.imagenes.hero;
+  if (["img/hero.jpg", "img/fisica/letrero.jpg"].includes(c.imagenes?.hero)) c.imagenes.hero = inicial.imagenes.hero;
   c.trabajos = c.trabajos.map(actualizarTrabajo);
   return c;
 };
@@ -88,7 +88,8 @@ const youtube = v => {
   const m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(texto(v, 300).trim());
   return m ? `https://youtu.be/${m[1]}` : "";
 };
-const medio = v => imagen(v) || (/^uploads\/[a-f0-9]{24}\.(mp4|webm)$/.test(v) ? v : youtube(v));
+const video = v => (/^uploads\/[a-f0-9]{24}\.(mp4|webm)$|^img\/portada\/[\w-]+\.mp4$/.test(v) ? v : "");
+const medio = v => imagen(v) || video(v) || youtube(v);
 const limpiar = c => ({
   whatsapp: texto(c.whatsapp, 30).replace(/\D/g, ""),
   mensajeWhatsapp: texto(c.mensajeWhatsapp, 500),
@@ -97,7 +98,7 @@ const limpiar = c => ({
   mapa: enlace(c.mapa),
   redes: Object.fromEntries(["facebook", "instagram", "tiktok", "youtube"].map(k => [k, enlace(c.redes?.[k])])),
   imagenes: {
-    hero: imagen(c.imagenes?.hero) || "img/fisica/letrero.jpg",
+    hero: imagen(c.imagenes?.hero) || "img/portada/portada.jpg",
     logo: imagen(c.imagenes?.logo) || "img/logo.png",
     logoPie: imagen(c.imagenes?.logoPie) || "img/logo-footer.png"
   },
@@ -112,7 +113,7 @@ const limpiar = c => ({
     return { categoria: texto(t.categoria, 30).trim(), titulo: texto(t.titulo, 80), texto: texto(t.texto, 600), portada: imagenes[0] || "img/hero.jpg", imagenes: imagenes.length ? imagenes : ["img/hero.jpg"] };
   }),
   anios: Math.min(Math.max(parseInt(c.anios, 10) || 14, 1), 200),
-  portadas: lista(c.portadas, 8).map(imagen).filter(Boolean),
+  portadas: lista(c.portadas, 8).map(v => imagen(v) || video(v)).filter(Boolean),
   identidad: ["Misión", "Visión", "Objetivos"].map((nombre, i) => {
     const b = c.identidad?.[i] || {};
     return { titulo: texto(b.titulo, 60) || nombre, texto: texto(b.texto, 2000), puntos: lista(b.puntos, 12).map(t => texto(t, 200)), imagen: imagen(b.imagen) || "img/hero.jpg" };
@@ -169,8 +170,7 @@ function guardarVideo(req, res) {
 }
 
 // Sirve archivos subidos, con soporte de rangos (necesario para reproducir video)
-function enviarSubida(req, res, nombre, ext) {
-  const archivo = path.join(SUBIDAS, nombre);
+function enviarArchivo(req, res, archivo, ext) {
   fs.stat(archivo, (err, info) => {
     if (err) { res.writeHead(404); return res.end(); }
     const cab = { "Content-Type": TIPOS[ext], "Cache-Control": "public, max-age=31536000", "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" };
@@ -258,8 +258,10 @@ module.exports = (req, res) => {
     res.end("window.CONFIG = " + JSON.stringify(leer()) + ";");
     return true;
   }
+  const propio = /^\/img\/portada\/([\w-]+\.mp4)$/.exec(ruta);
+  if (propio) { enviarArchivo(req, res, path.join(__dirname, "public", "img", "portada", propio[1]), "mp4"); return true; }
   const subida = /^\/uploads\/([a-f0-9]{24}\.(png|jpg|webp|mp4|webm))$/.exec(ruta);
-  if (subida) { enviarSubida(req, res, subida[1], subida[2]); return true; }
+  if (subida) { enviarArchivo(req, res, path.join(SUBIDAS, subida[1]), subida[2]); return true; }
   if (!ruta.startsWith("/api/")) return false;
   api(req, res, ruta).catch(e => { if (!res.headersSent) responder(res, 400, { error: e.message }); });
   return true;
