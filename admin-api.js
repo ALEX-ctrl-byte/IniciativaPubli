@@ -33,29 +33,22 @@ const MAX_VIDEO = 80 * 1024 * 1024; // Cloudflare gratuito limita cada subida a 
 // Compara sin importar el orden de las claves
 const canon = v => JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).filter(n => n !== "portada" && !(n === "categoria" && !x[n])).sort().map(n => [n, x[n]])) : x));
 
-// Títulos de ejemplo que ya no corresponden: se cambian solo si nadie editó la descripción.
-// Las fotos subidas desde el panel se conservan.
-const EJEMPLOS = {
-  "Identidad de marca|Logotipo, papelería y aplicaciones con una imagen coherente.": ["Banner", "Banners para promociones, eventos y puntos de venta.", "banner"],
-  "Packaging|Vasos y bolsas que llevan la marca a las manos del cliente.": ["Trabajo publicitario", "Pieza publicitaria hecha a medida para nuestro cliente.", "luminaria"],
-  "Campaña en redes|Piezas digitales para que tu marca esté siempre visible.": ["Letrero", "Letrero para que el negocio se vea desde la calle.", "letrero"]
-};
-const actualizarTrabajo = t => {
-  const nuevo = EJEMPLOS[`${t.titulo}|${t.texto}`];
-  if (!nuevo) return t;
-  const imagenes = t.imagenes.map(r => (r.startsWith("img/portafolio/") ? `img/fisica/${nuevo[2]}.jpg` : r));
-  return { ...t, titulo: nuevo[0], texto: nuevo[1], categoria: "", imagenes, portada: imagenes[0] };
-};
-
 // Los clientes ya no se publican: se descartan aunque sigan guardados de antes
 const leer = () => {
   const inicial = JSON.parse(fs.readFileSync(path.join(__dirname, "contenido-inicial.json")));
   const anteriores = JSON.parse(fs.readFileSync(path.join(__dirname, "anteriores.json")));
-  const { clientes, ...c } = { ...inicial, ...JSON.parse(fs.readFileSync(CONTENIDO)) };
+  const guardado = JSON.parse(fs.readFileSync(CONTENIDO));
+  const { clientes, trabajos, ...c } = { ...inicial, ...guardado };
+  // Los trabajos por secciones pasan a ser una sola galería, conservando lo que se subió
+  if (!guardado.galeria && guardado.trabajos) {
+    const subidos = [...new Set(guardado.trabajos.flatMap(t => t.imagenes))].filter(r => /^(uploads\/|https:)/.test(r));
+    if (subidos.length) c.galeria = subidos;
+  }
   // Lo que sigue igual a una versión anterior (nadie lo editó) toma el valor nuevo
   for (const [k, versiones] of Object.entries(anteriores)) if (versiones.some(v => canon(v) === canon(c[k]))) c[k] = inicial[k];
-  if (["img/hero.jpg", "img/fisica/letrero.jpg"].includes(c.imagenes?.hero)) c.imagenes.hero = inicial.imagenes.hero;
-  c.trabajos = c.trabajos.map(actualizarTrabajo);
+  if (["img/hero.jpg", "img/fisica/letrero.jpg", "img/portada/portada.jpg"].includes(c.imagenes?.hero)) c.imagenes.hero = inicial.imagenes.hero;
+  // El video de las letras se retiró
+  c.portadas = c.portadas.filter(r => r !== "img/portada/letras.mp4");
   return c;
 };
 
@@ -98,7 +91,7 @@ const limpiar = c => ({
   mapa: enlace(c.mapa),
   redes: Object.fromEntries(["facebook", "instagram", "tiktok", "youtube"].map(k => [k, enlace(c.redes?.[k])])),
   imagenes: {
-    hero: imagen(c.imagenes?.hero) || "img/portada/portada.jpg",
+    hero: imagen(c.imagenes?.hero) || "img/portada/taller.jpg",
     logo: imagen(c.imagenes?.logo) || "img/logo.png",
     logoPie: imagen(c.imagenes?.logoPie) || "img/logo-footer.png"
   },
@@ -108,11 +101,7 @@ const limpiar = c => ({
     titulo: texto(s.titulo, 60), texto: texto(s.texto, 600), imagen: imagen(s.imagen),
     incluye: lista(s.incluye, 15).map(t => texto(t, 120))
   })),
-  trabajos: lista(c.trabajos, 60).map(t => {
-    const imagenes = lista(t.imagenes, 20).map(medio).filter(Boolean);
-    return { categoria: texto(t.categoria, 30).trim(), titulo: texto(t.titulo, 80), texto: texto(t.texto, 600), portada: imagenes[0] || "img/hero.jpg", imagenes: imagenes.length ? imagenes : ["img/hero.jpg"] };
-  }),
-  anios: Math.min(Math.max(parseInt(c.anios, 10) || 14, 1), 200),
+  galeria: lista(c.galeria, 100).map(medio).filter(Boolean),
   portadas: lista(c.portadas, 8).map(v => imagen(v) || video(v)).filter(Boolean),
   identidad: ["Misión", "Visión", "Objetivos"].map((nombre, i) => {
     const b = c.identidad?.[i] || {};

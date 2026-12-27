@@ -29,7 +29,7 @@
 
 <main>
   <section class="hero" id="inicio">
-    <div class="hero-img" id="diapos"><img src="img/portada/portada.jpg" alt="Trabajos de Iniciativa Publicidad" class="ver"></div>
+    <div class="hero-img" id="diapos"><img src="img/portada/taller.jpg" alt="Trabajos de Iniciativa Publicidad" class="ver"></div>
     <div class="puntos" id="puntos"></div>
     <div class="cont hero-txt">
       <h1>Diseñamos<br><em>ideas</em> que<br>dejan <em>huella</em></h1>
@@ -74,7 +74,11 @@
   <section class="cont seccion revelar" id="portafolio">
     <h2 class="titulo"><span>Nuestro <em>trabajo</em></span></h2>
     <p class="sub">Publicidad que se ve.</p>
-    <div class="trabajos" id="lista-trabajos"></div>
+    <div class="tira-caja">
+      <button type="button" class="flecha" id="t-ant" aria-label="Anterior">←</button>
+      <div class="tira" id="lista-trabajos"></div>
+      <button type="button" class="flecha" id="t-sig" aria-label="Siguiente">→</button>
+    </div>
   </section>
 
   <section class="cont hacemos" id="servicios">
@@ -126,12 +130,10 @@
   <button type="button" class="btn btn-naranja" id="s-cotizar">Cotizar este servicio</button></div>
 </dialog>
 
-<dialog id="m-trabajo" class="ancho" aria-labelledby="p-tit">
+<dialog id="m-trabajo" class="ancho" aria-label="Trabajo realizado">
   <button class="cerrar" type="button" aria-label="Cerrar">×</button>
   <div class="galeria"><div id="p-medio"></div><button type="button" class="flecha izq" id="g-ant" aria-label="Anterior">←</button><button type="button" class="flecha der" id="g-sig" aria-label="Siguiente">→</button></div>
-  <div class="miniaturas" id="p-mini"></div>
-  <div class="m-cuerpo"><h3 id="p-tit"></h3><p id="p-txt"></p>
-  <button type="button" class="btn btn-naranja" id="p-cotizar">Quiero algo así</button></div>
+  <div class="m-cuerpo centrado"><button type="button" class="btn btn-naranja" id="p-cotizar">Quiero algo así</button></div>
 </dialog>
 
 <dialog id="m-contacto" aria-labelledby="t-con">

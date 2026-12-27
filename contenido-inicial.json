@@ -100,42 +100,12 @@
       ]
     }
   ],
-  "trabajos": [
-    {
-      "titulo": "Letreros",
-      "categoria": "",
-      "portada": "img/fisica/letrero.jpg",
-      "imagenes": [
-        "img/fisica/letrero.jpg"
-      ],
-      "texto": "Tu marca presente en la fachada de tu negocio."
-    },
-    {
-      "titulo": "Luminarias",
-      "categoria": "",
-      "portada": "img/fisica/luminaria.jpg",
-      "imagenes": [
-        "img/fisica/luminaria.jpg"
-      ],
-      "texto": "Publicidad iluminada que se ve también de noche."
-    },
-    {
-      "titulo": "Banners",
-      "categoria": "",
-      "portada": "img/fisica/banner.jpg",
-      "imagenes": [
-        "img/fisica/banner.jpg"
-      ],
-      "texto": "Mensajes grandes y claros para promociones y eventos."
-    }
-  ],
   "imagenes": {
-    "hero": "img/portada/portada.jpg",
+    "hero": "img/portada/taller.jpg",
     "logo": "img/logo.png",
     "logoPie": "img/logo-footer.png"
   },
   "portadas": [
-    "img/portada/letras.mp4",
     "img/portada/impresion.mp4"
   ],
   "proceso": [
@@ -196,5 +166,8 @@
       "imagen": "img/fisica/banner.jpg"
     }
   ],
-  "anios": 14
+  "anios": 14,
+  "galeria": [
+    "img/portada/impresion.mp4"
+  ]
 }

@@ -174,49 +174,48 @@
     ob.observe(lista);
   });
 
-  /* Portafolio con fotos y videos */
+  /* Nuestro trabajo: una sola fila de fotos y videos que se desliza */
   parte(() => {
-  const M = window.MEDIOS;
-  let actual, indice = 0;
-  const pintar = () => {
-    const ruta = actual.imagenes[indice];
-    $("#p-medio").replaceChildren(M.visor(ruta, actual.titulo));
-    $("#g-ant").hidden = $("#g-sig").hidden = actual.imagenes.length < 2;
-    $$("#p-mini button").forEach((b, i) => b.classList.toggle("ver", i === indice));
-  };
-  const mover = d => { indice = (indice + d + actual.imagenes.length) % actual.imagenes.length; pintar(); };
-  $("#g-ant").onclick = () => mover(-1);
-  $("#g-sig").onclick = () => mover(1);
-  $("#m-trabajo").addEventListener("keydown", e => {
-    if (e.target.tagName === "VIDEO") return;
-    if (e.key === "ArrowLeft") mover(-1);
-    if (e.key === "ArrowRight") mover(1);
-  });
-  $("#m-trabajo").addEventListener("close", () => $("#p-medio").replaceChildren());
-  C.trabajos.forEach(t => {
-    const portada = t.imagenes.find(r => !M.esVideo(r)) || t.imagenes[0];
-    const b = crear("button", { type: "button", className: "trabajo" }, M.miniatura(portada),
-      crear("span", {}, crear("i"), t.titulo, crear("b", { textContent: "→" })));
-    if (t.imagenes.some(M.esVideo)) b.append(crear("u", { textContent: "▶ Video" }));
-    b.onclick = () => {
-      actual = t; indice = 0;
-      $("#p-mini").replaceChildren(...(t.imagenes.length > 1 ? t.imagenes.map((r, i) => {
-        const m = crear("button", { type: "button" }, M.miniatura(r));
-        m.setAttribute("aria-label", `Ver elemento ${i + 1}`);
-        m.onclick = () => { indice = i; pintar(); };
-        return m;
-      }) : []));
-      pintar();
-      $("#p-tit").textContent = t.titulo;
-      $("#p-txt").textContent = t.texto;
-      $("#p-cotizar").onclick = () => {
-        cotizar(C.servicios.find(s => s.titulo.toLowerCase() === t.titulo.toLowerCase())?.titulo || "Otro");
-        form.elements.mensaje.value = `Quiero algo así: ${t.titulo}.`;
-      };
-      abrir("m-trabajo");
+    const M = window.MEDIOS, fotos = C.galeria, tira = $("#lista-trabajos");
+    let indice = 0;
+    const pintar = () => {
+      $("#p-medio").replaceChildren(M.visor(fotos[indice], "Trabajo realizado"));
+      $("#g-ant").hidden = $("#g-sig").hidden = fotos.length < 2;
     };
-    $("#lista-trabajos").append(b);
-  });
+    const mover = d => { indice = (indice + d + fotos.length) % fotos.length; pintar(); };
+    $("#g-ant").onclick = () => mover(-1);
+    $("#g-sig").onclick = () => mover(1);
+    $("#m-trabajo").addEventListener("close", () => $("#p-medio").replaceChildren());
+    $("#p-cotizar").onclick = () => {
+      const enlace = new URL(fotos[indice], location.href).href;
+      cotizar("Otro");
+      form.elements.mensaje.value = `Quiero algo así: ${enlace}`;
+    };
+    fotos.forEach((ruta, i) => {
+      const b = crear("button", { type: "button", className: "trabajo" }, M.miniatura(ruta));
+      b.setAttribute("aria-label", `Ver trabajo ${i + 1}`);
+      if (M.esVideo(ruta)) b.append(crear("u", { textContent: "▶" }));
+      b.onclick = () => { indice = i; pintar(); abrir("m-trabajo"); };
+      tira.append(b);
+    });
+    const girar = d => {
+      if (!tira.firstElementChild) return;
+      const paso = tira.firstElementChild.offsetWidth + 16;
+      const fin = tira.scrollWidth - tira.clientWidth;
+      let x = tira.scrollLeft + d * paso;
+      if (d > 0 && tira.scrollLeft >= fin - 2) x = 0;
+      if (d < 0 && tira.scrollLeft <= 2) x = fin;
+      tira.scrollTo({ left: x, behavior: "smooth" });
+    };
+    $("#t-ant").onclick = () => girar(-1);
+    $("#t-sig").onclick = () => girar(1);
+    const revisar = () => ($("#t-ant").hidden = $("#t-sig").hidden = tira.scrollWidth <= tira.clientWidth + 2);
+    revisar();
+    addEventListener("resize", revisar);
+    const caja = $(".tira-caja");
+    if (!quieto) setInterval(() => {
+      if (!caja.matches(":hover, :focus-within") && !document.hidden && !$("dialog[open]")) girar(1);
+    }, 3500);
   });
 
   /* Misión, visión y objetivos */

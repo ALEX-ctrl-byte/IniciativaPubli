@@ -108,7 +108,7 @@ const SECCIONES = [
     if (!C.whatsapp) falta.push("Número de WhatsApp");
     redes.filter(r => !C.redes[r]).forEach(r => falta.push("Enlace de " + r));
     if (!C.testimonios.length) falta.push("Testimonios (la sección se oculta mientras no haya)");
-    return [el("div", { className: "tarjetas" }, tarjeta(C.trabajos.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.testimonios.length, "Testimonios", 5)),
+    return [el("div", { className: "tarjetas" }, tarjeta(C.galeria.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.testimonios.length, "Testimonios", 5)),
       el("div", { className: "item" }, el("strong", { textContent: falta.length ? "Pendiente:" : "Todo completo ✓" }), ...falta.map(t => el("span", { textContent: "• " + t })))];
   }],
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
@@ -126,12 +126,10 @@ const SECCIONES = [
   ["Servicios", "Cada servicio abre una ventana con su detalle.", () => coleccion(C.servicios, () => ({ icono: "letrero", titulo: "Nuevo servicio", texto: "", incluye: [] }), s => {
     return [el("div", { className: "fotos" }, ...(s.imagen ? [foto(s.imagen, () => (s.imagen = ""))] : []), selector("Imagen del detalle (opcional)", false, r => (s.imagen = r))), campo("Nombre", s, "titulo"), campo("Descripción", s, "texto", "textarea"), lineas("Incluye (uno por línea)", s, "incluye", "\n")];
   }, "Agregar servicio", 24)],
-  ["Trabajos", "Fotos y videos. Videos: MP4 o WEBM de hasta 80 MB, o enlace de YouTube.", () => coleccion(C.trabajos, () => ({ titulo: "Nuevo trabajo", categoria: "", texto: "", imagenes: [] }), t => [
-    campo("Título (ej. Banner, Letrero LED)", t, "titulo"), campo("Descripción", t, "texto", "textarea"),
-    el("strong", { textContent: "Fotos y videos" }),
-    el("div", { className: "fotos" }, ...galeria(t.imagenes), selector("+ Subir fotos", true, r => t.imagenes.push(r)), selector("+ Subir video", false, r => t.imagenes.push(r), true)),
-    enlaceYoutube(t.imagenes)
-  ], "Agregar trabajo", 60)],
+  ["Trabajos", "Sube fotos o videos. Aparecen en una sola fila, en este orden. Videos: MP4 o WEBM de hasta 80 MB, o enlace de YouTube.", () => [
+    el("div", { className: "item" },
+      el("div", { className: "fotos" }, ...galeria(C.galeria), selector("+ Subir fotos", true, r => C.galeria.push(r)), selector("+ Subir video", false, r => C.galeria.push(r), true)),
+      enlaceYoutube(C.galeria))]],
   ["Testimonios", "Solo opiniones reales de clientes que autorizaron publicarlas.", () => coleccion(C.testimonios, () => ({ nombre: "", empresa: "", texto: "" }), t => [
     campo("Nombre", t, "nombre"), campo("Empresa o cargo", t, "empresa"), campo("Opinión", t, "texto", "textarea")
   ], "Agregar testimonio", 20)],
