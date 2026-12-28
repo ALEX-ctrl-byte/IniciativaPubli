@@ -39,11 +39,10 @@
   };
   // Muestra los dos números para que la persona elija
   const abrirWhatsapp = texto => {
-    const bonito = n => (n.startsWith("591") ? `+591 ${n.slice(3)}` : `+${n}`);
     const botones = [C.whatsapp, C.whatsapp2].map((valor, i) => {
       const n = (valor || "").replace(/\D/g, "");
-      if (!n) return crear("span", { className: "btn btn-wsp apagado", textContent: `WhatsApp ${i + 1}: disponible pronto` });
-      return crear("a", { className: "btn btn-wsp", textContent: `WhatsApp ${i + 1}: ${bonito(n)}`,
+      if (!n) return crear("span", { className: "btn btn-wsp apagado", textContent: `WhatsApp ${i + 1}` });
+      return crear("a", { className: "btn btn-wsp", textContent: `WhatsApp ${i + 1}`,
         href: `https://wa.me/${n}?text=${encodeURIComponent(texto)}`, target: "_blank", rel: "noopener" });
     });
     $("#w-lista").replaceChildren(...botones);
@@ -55,6 +54,31 @@
   const cerrarMenu = () => { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); };
   /* Cada bloque va protegido: si uno falla, el resto de la página sigue funcionando */
   const parte = fn => { try { fn(); } catch (e) { console.error(e); } };
+
+  /* Ventana de correo: se crea aquí para no depender de otros archivos */
+  const titulo = crear("h3", { id: "c-tit", textContent: "Escríbenos" });
+  const ventana = crear("dialog", { id: "m-correo" },
+    crear("button", { type: "button", className: "cerrar", textContent: "×", ariaLabel: "Cerrar" }),
+    crear("div", { className: "m-cuerpo" }, titulo, crear("p", { id: "c-dir" }), crear("div", { id: "c-lista" })));
+  ventana.setAttribute("aria-labelledby", "c-tit");
+  document.body.insertBefore(ventana, $("#aviso"));
+  Object.assign($("#c-lista").style, { display: "grid", gap: "10px", width: "100%" });
+
+  // Correo: se puede escribir desde Gmail u Outlook en el navegador, o desde la app del equipo
+  const escribirCorreo = (asunto, cuerpo = "") => {
+    const e = encodeURIComponent, para = C.correo;
+    const enlace = (textContent, href, clase, nueva = true) =>
+      crear("a", { className: "btn " + clase, textContent, href, ...(nueva ? { target: "_blank", rel: "noopener" } : {}) });
+    const copiar = crear("button", { type: "button", className: "btn btn-borde", textContent: "Copiar correo" });
+    copiar.onclick = () => navigator.clipboard.writeText(para).then(() => avisar("Correo copiado"), () => avisar(para));
+    $("#c-dir").textContent = para;
+    $("#c-lista").replaceChildren(
+      enlace("Escribir con Gmail", `https://mail.google.com/mail/?view=cm&fs=1&to=${e(para)}&su=${e(asunto)}&body=${e(cuerpo)}`, "btn-naranja"),
+      enlace("Escribir con Outlook", `https://outlook.live.com/mail/0/deeplink/compose?to=${e(para)}&subject=${e(asunto)}&body=${e(cuerpo)}`, "btn-borde"),
+      enlace("Usar mi app de correo", `mailto:${para}?subject=${e(asunto)}&body=${e(cuerpo)}`, "btn-borde", false),
+      copiar);
+    abrir("m-correo");
+  };
 
   /* Modales */
   const abrir = id => {
@@ -336,9 +360,9 @@
   };
   form.onsubmit = e => { e.preventDefault(); abrirWhatsapp(armar()); };
   $("#por-correo").onclick = () => {
-    if (form.reportValidity())
-      location.href = `mailto:${C.correo}?subject=${encodeURIComponent("Nuevo proyecto")}&body=${encodeURIComponent(armar())}`;
+    if (form.reportValidity()) escribirCorreo("Nuevo proyecto", armar());
   };
+  $("#correo").onclick = ev => { ev.preventDefault(); escribirCorreo("Consulta desde la página web"); };
   });
 
   /* Menú móvil, sección activa y animaciones */
