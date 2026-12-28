@@ -48,6 +48,8 @@ const leer = () => {
   for (const [k, versiones] of Object.entries(anteriores)) if (versiones.some(v => canon(v) === canon(c[k]))) c[k] = inicial[k];
   if (["img/hero.jpg", "img/fisica/letrero.jpg", "img/portada/portada.jpg"].includes(c.imagenes?.hero)) c.imagenes.hero = inicial.imagenes.hero;
   if (!c.whatsapp) c.whatsapp = inicial.whatsapp;
+  // Mosaico de ejemplo para quien todavía no subió miniaturas
+  if (guardado.mosaico !== 1) { c.mosaico = 1; if (!c.miniaturas?.length) c.miniaturas = inicial.miniaturas; }
   // Datos reales confirmados por la empresa: se aplican una sola vez a lo guardado antes
   if (guardado.version !== 2) {
     Object.assign(c, { version: 2, servicios: inicial.servicios, direccion: inicial.direccion, mapa: inicial.mapa, correo: inicial.correo });
@@ -97,6 +99,7 @@ const medio = v => imagen(v) || video(v) || youtube(v);
 const limpiar = c => ({
   whatsapp: texto(c.whatsapp, 30).replace(/\D/g, ""),
   version: 2,
+  mosaico: 1,
   direccion: texto(c.direccion, 250),
   whatsapp2: texto(c.whatsapp2, 30).replace(/\D/g, ""),
   miniaturas: lista(c.miniaturas, 80).map(imagen).filter(Boolean),

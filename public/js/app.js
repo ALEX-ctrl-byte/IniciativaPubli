@@ -109,8 +109,8 @@
 
   /* Portada en carrusel: imagen, collage de miniaturas y videos */
   parte(() => {
-    // El collage va después de la primera imagen, antes de los videos
-    const rutas = [C.imagenes.hero, ...(C.miniaturas.length ? [C.miniaturas] : []), ...C.portadas];
+    // Primero el mosaico de fotos (o la imagen fija si no hay ninguna) y luego los videos
+    const rutas = [C.miniaturas.length ? C.miniaturas : C.imagenes.hero, ...C.portadas];
     const caja = $("#diapos"), puntos = $("#puntos");
     caja.replaceChildren();
     const nodos = rutas.map((ruta, i) => {
@@ -139,6 +139,7 @@
     let actual = 0, reloj;
     const mostrar = i => {
       clearTimeout(reloj);
+      void caja.offsetWidth; // para que las miniaturas entren animadas desde el inicio
       actual = i;
       nodos.forEach((n, k) => {
         n.classList.toggle("ver", k === i);

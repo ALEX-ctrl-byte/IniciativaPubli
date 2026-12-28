@@ -113,11 +113,11 @@ const SECCIONES = [
       el("div", { className: "item" }, el("strong", { textContent: falta.length ? "Pendiente:" : "Todo completo ✓" }), ...falta.map(t => el("span", { textContent: "• " + t })))];
   }],
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
-    principal("Primera imagen de la portada", "hero"),
-    el("div", { className: "item" }, el("strong", { textContent: "Más imágenes y videos del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)), selector("+ Subir video", false, r => C.portadas.push(r), true))),
-    el("div", { className: "item" }, el("strong", { textContent: `Fotos en miniatura (${C.miniaturas.length} de 80)` }),
-      el("span", { textContent: "Aparecen juntas después de la primera imagen y antes del video. Puedes subir una o varias." }),
+    el("div", { className: "item" }, el("strong", { textContent: `Primera imagen: mosaico de fotos (${C.miniaturas.length} de 80)` }),
+      el("span", { textContent: "Es lo primero que se ve, antes de los videos. Puedes agregar una o varias y quitar las que quieras." }),
       el("div", { className: "fotos" }, ...galeria(C.miniaturas), selector("+ Agregar fotos", true, r => C.miniaturas.push(r), false, 900))),
+    el("div", { className: "item" }, el("strong", { textContent: "Más imágenes y videos del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)), selector("+ Subir video", false, r => C.portadas.push(r), true))),
+    principal("Imagen de reserva (solo si el mosaico está vacío)", "hero"),
     Object.assign(principal("Logo de arriba", "logo"), { className: "item clara" }), principal("Logo del pie (sobre azul)", "logoPie")]],
   ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
     el("div", { className: "item" }, campo("Años de trayectoria", C, "anios")),

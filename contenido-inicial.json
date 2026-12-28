@@ -146,7 +146,21 @@
     "img/portada/impresion.mp4"
   ],
   "whatsapp2": "",
-  "miniaturas": [],
+  "miniaturas": [
+    "img/mosaico/foto01.jpg",
+    "img/mosaico/foto02.jpg",
+    "img/mosaico/foto03.jpg",
+    "img/mosaico/foto04.jpg",
+    "img/mosaico/foto05.jpg",
+    "img/mosaico/foto06.jpg",
+    "img/mosaico/foto07.jpg",
+    "img/mosaico/foto08.jpg",
+    "img/mosaico/foto09.jpg",
+    "img/mosaico/foto10.jpg",
+    "img/mosaico/foto11.jpg",
+    "img/mosaico/foto12.jpg"
+  ],
   "version": 2,
-  "direccion": "Bajo San Antonio, calle 8 Teniente Andrade N° 722"
+  "direccion": "Bajo San Antonio, calle 8 Teniente Andrade N° 722",
+  "mosaico": 1
 }
