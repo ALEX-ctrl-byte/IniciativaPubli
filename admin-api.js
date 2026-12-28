@@ -47,6 +47,17 @@ const leer = () => {
   // Lo que sigue igual a una versión anterior (nadie lo editó) toma el valor nuevo
   for (const [k, versiones] of Object.entries(anteriores)) if (versiones.some(v => canon(v) === canon(c[k]))) c[k] = inicial[k];
   if (["img/hero.jpg", "img/fisica/letrero.jpg", "img/portada/portada.jpg"].includes(c.imagenes?.hero)) c.imagenes.hero = inicial.imagenes.hero;
+  if (!c.whatsapp) c.whatsapp = inicial.whatsapp;
+  // Datos reales confirmados por la empresa: se aplican una sola vez a lo guardado antes
+  if (guardado.version !== 2) {
+    Object.assign(c, { version: 2, servicios: inicial.servicios, direccion: inicial.direccion, mapa: inicial.mapa, correo: inicial.correo });
+    c.redes = { ...inicial.redes, youtube: c.redes?.youtube || "" };
+    const viejos = /banners|gigantograf|vallas|stands/i;
+    if (viejos.test(c.nosotros?.[0] || "")) c.nosotros = inicial.nosotros;
+    c.identidad = c.identidad.map((b, i) => (viejos.test(b.texto) ? { ...b, texto: inicial.identidad[i].texto } : b));
+  }
+  // Imágenes de ejemplo de Misión, Visión y Objetivos: se cambian por las nuevas
+  c.identidad = c.identidad.map((b, i) => (/^img\/(fisica|portafolio)\//.test(b.imagen) ? { ...b, imagen: inicial.identidad[i].imagen } : b));
   // El video de las letras se retiró
   c.portadas = c.portadas.filter(r => r !== "img/portada/letras.mp4");
   return c;
@@ -85,6 +96,10 @@ const video = v => (/^uploads\/[a-f0-9]{24}\.(mp4|webm)$|^img\/portada\/[\w-]+\.
 const medio = v => imagen(v) || video(v) || youtube(v);
 const limpiar = c => ({
   whatsapp: texto(c.whatsapp, 30).replace(/\D/g, ""),
+  version: 2,
+  direccion: texto(c.direccion, 250),
+  whatsapp2: texto(c.whatsapp2, 30).replace(/\D/g, ""),
+  miniaturas: lista(c.miniaturas, 80).map(imagen).filter(Boolean),
   mensajeWhatsapp: texto(c.mensajeWhatsapp, 500),
   correo: texto(c.correo).trim(),
   ciudad: texto(c.ciudad),

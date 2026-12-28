@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iniciativa Publicidad | Diseñamos ideas que dejan huella</title>
-<meta name="description" content="Letreros LED, gigantografías, vallas, stands, islas publicitarias, corte láser y más en La Paz. 14 años haciendo visibles las marcas.">
+<meta name="description" content="Cajas luminosas, letras 3D, neón flex, corte láser y digital en La Paz. 14 años haciendo visibles las marcas.">
 <meta property="og:title" content="Iniciativa Publicidad">
 <meta property="og:description" content="Donde otros ven un anuncio, nosotros vemos una historia.">
 <meta property="og:type" content="website">
@@ -56,7 +56,7 @@
       <p class="exp-num"><b id="anios">14</b><span>años</span></p>
       <div>
         <h2>Haciendo visibles las marcas</h2>
-        <p>Letreros, gigantografías, stands y mucho más.</p>
+        <p>Cajas luminosas, letras 3D, neón flex y mucho más.</p>
       </div>
       <button type="button" class="btn btn-naranja" data-abrir="m-contacto">Cuéntanos la tuya <b>›</b></button>
     </div>
@@ -106,6 +106,13 @@
     <h2 class="titulo"><span>Preguntas <em>frecuentes</em></span></h2>
     <div id="lista-preguntas"></div>
   </section>
+
+  <section class="cont seccion ubicacion revelar" id="ubicacion">
+    <h2 class="titulo"><span>Dónde <em>estamos</em></span></h2>
+    <p class="sub" id="direccion"></p>
+    <iframe id="mapa-marco" title="Mapa de ubicación de Iniciativa Publicidad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn btn-naranja" id="como-llegar" target="_blank" rel="noopener">Cómo llegar <b>›</b></a>
+  </section>
 </main>
 
 <footer class="pie">
@@ -148,6 +155,11 @@
       <button class="enlace" type="button" id="por-correo">o enviar por correo</button>
     </form>
   </div>
+</dialog>
+
+<dialog id="m-wsp" aria-labelledby="w-tit">
+  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div class="m-cuerpo"><h3 id="w-tit">¿A qué número escribes?</h3><div id="w-lista"></div></div>
 </dialog>
 
 <div class="aviso" id="aviso" role="status"></div>

@@ -15,9 +15,9 @@ const pedir = async (url, method = "GET", body) => {
 };
 
 /* Reduce la imagen antes de subirla, para que la página cargue rápido */
-async function subir(archivo) {
+async function subir(archivo, maximo = 1600) {
   const bmp = await createImageBitmap(archivo);
-  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const k = Math.min(1, maximo / Math.max(bmp.width, bmp.height));
   const lienzo = el("canvas", { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
   lienzo.getContext("2d").drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
   const blob = await new Promise(ok => lienzo.toBlob(ok, "image/webp", 0.86));
@@ -39,13 +39,13 @@ const subirVideo = archivo => new Promise((ok, mal) => {
   x.send(archivo);
 });
 let subiendo = 0;
-const selector = (rotulo, varios, alSubir, video) => {
+const selector = (rotulo, varios, alSubir, video, maximo) => {
   const input = el("input", { type: "file", accept: video ? "video/mp4,video/webm" : "image/png,image/jpeg,image/webp", multiple: varios });
   input.onchange = async () => {
     subiendo++; $("#guardar").disabled = true;
     try {
       avisar(video ? "Subiendo video…" : "Subiendo imagen…", true);
-      for (const f of input.files) { alSubir(await (video ? subirVideo(f) : subir(f))); marcar(); }
+      for (const f of input.files) { alSubir(await (video ? subirVideo(f) : subir(f, maximo))); marcar(); }
       pintar(); avisar("Listo. Pulsa Guardar cambios");
     } catch (e) { pintar(); avisar(e.message || "No se pudo leer el archivo"); }
     finally { if (!--subiendo) $("#guardar").disabled = false; }
@@ -105,8 +105,9 @@ const SECCIONES = [
   ["Resumen", "Lo que hay publicado y lo que falta completar.", () => {
     const tarjeta = (n, rotulo, i) => el("button", { type: "button", onclick: () => ir(i) }, el("b", { textContent: n }), rotulo);
     const falta = [];
-    if (!C.whatsapp) falta.push("Número de WhatsApp");
-    redes.filter(r => !C.redes[r]).forEach(r => falta.push("Enlace de " + r));
+    if (!C.whatsapp) falta.push("Número de WhatsApp 1");
+    if (!C.whatsapp2) falta.push("Número de WhatsApp 2");
+    ["facebook", "tiktok"].filter(r => !C.redes[r]).forEach(r => falta.push("Enlace de " + r));
     if (!C.testimonios.length) falta.push("Testimonios (la sección se oculta mientras no haya)");
     return [el("div", { className: "tarjetas" }, tarjeta(C.galeria.length, "Trabajos", 4), tarjeta(C.servicios.length, "Servicios", 3), tarjeta(C.testimonios.length, "Testimonios", 5)),
       el("div", { className: "item" }, el("strong", { textContent: falta.length ? "Pendiente:" : "Todo completo ✓" }), ...falta.map(t => el("span", { textContent: "• " + t })))];
@@ -114,6 +115,9 @@ const SECCIONES = [
   ["Portada y logos", "Las imágenes de arriba pasan solas, en este orden.", () => [
     principal("Primera imagen de la portada", "hero"),
     el("div", { className: "item" }, el("strong", { textContent: "Más imágenes y videos del carrusel" }), el("div", { className: "fotos" }, ...galeria(C.portadas), selector("+ Subir imágenes", true, r => C.portadas.push(r)), selector("+ Subir video", false, r => C.portadas.push(r), true))),
+    el("div", { className: "item" }, el("strong", { textContent: `Fotos en miniatura (${C.miniaturas.length} de 80)` }),
+      el("span", { textContent: "Aparecen juntas después de la primera imagen y antes del video. Puedes subir una o varias." }),
+      el("div", { className: "fotos" }, ...galeria(C.miniaturas), selector("+ Agregar fotos", true, r => C.miniaturas.push(r), false, 900))),
     Object.assign(principal("Logo de arriba", "logo"), { className: "item clara" }), principal("Logo del pie (sobre azul)", "logoPie")]],
   ["Nosotros", "Texto, misión, visión, objetivos y pasos de trabajo.", () => [
     el("div", { className: "item" }, campo("Años de trayectoria", C, "anios")),
@@ -137,8 +141,8 @@ const SECCIONES = [
     campo("Pregunta", p, "pregunta"), campo("Respuesta", p, "respuesta", "textarea")
   ], "Agregar pregunta", 20)],
   ["Contacto y redes", "WhatsApp, correo y enlaces.", () => [
-    el("div", { className: "item" }, campo("WhatsApp (con código de país, ej. 591…)", C, "whatsapp"), campo("Mensaje inicial de WhatsApp", C, "mensajeWhatsapp", "textarea"),
-      campo("Correo", C, "correo"), campo("Ciudad", C, "ciudad"), campo("Enlace del mapa (https://…)", C, "mapa")),
+    el("div", { className: "item" }, campo("WhatsApp 1 (con código de país, ej. 591…)", C, "whatsapp"), campo("WhatsApp 2", C, "whatsapp2"), campo("Mensaje inicial de WhatsApp", C, "mensajeWhatsapp", "textarea"),
+      campo("Correo", C, "correo"), campo("Dirección", C, "direccion"), campo("Ciudad", C, "ciudad"), campo("Enlace del mapa (https://…)", C, "mapa")),
     el("div", { className: "item" }, ...redes.map(k => campo(`${k[0].toUpperCase()}${k.slice(1)} (https://…)`, C.redes, k)))]]
 ];
 

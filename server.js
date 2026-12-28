@@ -24,7 +24,7 @@ const VERSION = crypto.createHash("sha1").update(
 const CSP = [
   "default-src 'self'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
   "img-src 'self' data: https://i.ytimg.com", "media-src 'self'",
-  "frame-src https://www.youtube-nocookie.com", "connect-src 'self'",
+  "frame-src https://www.youtube-nocookie.com https://www.google.com https://maps.google.com", "connect-src 'self'",
   "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"
 ].join("; ");
 function seguridad(req, res) {

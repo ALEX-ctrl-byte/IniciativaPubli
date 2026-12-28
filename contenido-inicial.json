@@ -1,102 +1,77 @@
 {
-  "whatsapp": "",
+  "whatsapp": "59170599288",
   "mensajeWhatsapp": "Hola Iniciativa Publicidad, quiero información sobre sus servicios.",
   "correo": "info@iniciativapubli.com",
   "ciudad": "La Paz - Bolivia",
-  "mapa": "https://www.google.com/maps/search/?api=1&query=La+Paz+Bolivia",
+  "mapa": "https://www.google.com/maps?q=-16.5018959,-68.1124098&z=17&hl=es",
   "redes": {
-    "facebook": "",
+    "facebook": "https://www.facebook.com/share/1AGLZouFsQ/",
     "instagram": "",
-    "tiktok": "",
+    "tiktok": "https://www.tiktok.com/@iniciativa.public",
     "youtube": ""
   },
   "nosotros": [
-    "Llevamos 14 años en La Paz haciendo que las marcas se vean, con letreros, gigantografías, stands, vallas y mucho más.",
+    "Llevamos 14 años en La Paz haciendo que las marcas se vean, con cajas luminosas, letras 3D, neón flex, corte láser y digital, y proyectos especiales.",
     "Donde otros ven un anuncio, nosotros vemos una historia."
   ],
   "servicios": [
     {
       "icono": "letrero",
-      "titulo": "Letreros",
-      "texto": "Letreros para que tu negocio se identifique desde la calle.",
-      "incluye": [
-        "Letreros para fachadas",
-        "Diseño con tu marca",
-        "Medidas según tu espacio"
-      ]
-    },
-    {
-      "icono": "led",
-      "titulo": "Letreros LED",
-      "texto": "Letreros con luz LED que destacan de día y de noche.",
+      "titulo": "Cajas luminosas",
+      "texto": "Cajas con iluminación para que tu marca se vea de día y de noche.",
       "incluye": [
         "Diseño con tu marca",
         "Medidas según tu espacio"
       ]
     },
     {
-      "icono": "luminaria",
-      "titulo": "Luminarias",
-      "texto": "Publicidad iluminada para que tu marca se vea de día y de noche.",
+      "icono": "letrero",
+      "titulo": "Letras 3D en acero inoxidable y acrílico industrial",
+      "texto": "Letras y logotipos con volumen para una imagen elegante y resistente.",
       "incluye": [
-        "Letreros luminosos",
-        "Cajas de luz",
-        "Diseño con tu marca"
+        "Acero inoxidable",
+        "Acrílico industrial"
       ]
     },
     {
-      "icono": "banner",
-      "titulo": "Banners",
-      "texto": "Banners para promociones, eventos y puntos de venta.",
+      "icono": "letrero",
+      "titulo": "Letreros en neón flex",
+      "texto": "Letreros luminosos con efecto neón para locales y espacios que quieren destacar.",
       "incluye": [
-        "Banners y lonas",
-        "Gigantografías",
-        "Diseño listo para imprimir"
+        "Diseños a medida",
+        "Frases y logotipos"
       ]
     },
     {
-      "icono": "giganto",
-      "titulo": "Gigantografías",
-      "texto": "Impresiones en gran formato que se ven a distancia.",
+      "icono": "letrero",
+      "titulo": "Corte láser",
+      "texto": "Cortes precisos para piezas, letras y logotipos.",
       "incluye": [
-        "Fachadas y paredes",
-        "Eventos y campañas"
-      ]
-    },
-    {
-      "icono": "valla",
-      "titulo": "Estructuras de vallas",
-      "texto": "Estructuras para vallas publicitarias.",
-      "incluye": [
-        "Medidas según el lugar",
-        "Para gran formato"
-      ]
-    },
-    {
-      "icono": "stand",
-      "titulo": "Stands publicitarios",
-      "texto": "Stands para ferias, eventos y puntos de venta.",
-      "incluye": [
-        "Diseño con tu marca",
-        "Para ferias y activaciones"
-      ]
-    },
-    {
-      "icono": "isla",
-      "titulo": "Islas publicitarias",
-      "texto": "Islas para exhibir y vender en espacios comerciales.",
-      "incluye": [
-        "Diseño con tu marca",
-        "Medidas según el espacio"
-      ]
-    },
-    {
-      "icono": "laser",
-      "titulo": "Cortes láser",
-      "texto": "Cortes precisos para letras, logotipos y piezas publicitarias.",
-      "incluye": [
-        "Letras y logotipos",
         "Piezas a medida"
+      ]
+    },
+    {
+      "icono": "letrero",
+      "titulo": "Corte digital",
+      "texto": "Cortes a partir de tu diseño, con formas exactas.",
+      "incluye": [
+        "Piezas a medida"
+      ]
+    },
+    {
+      "icono": "letrero",
+      "titulo": "Proyectos especiales",
+      "texto": "¿Tienes una idea distinta? La estudiamos y la hacemos realidad contigo.",
+      "incluye": [
+        "Diseño a medida"
+      ]
+    },
+    {
+      "icono": "letrero",
+      "titulo": "Rollers publicitarios",
+      "texto": "Soportes enrollables, fáciles de transportar, para ferias, eventos y puntos de venta.",
+      "incluye": [
+        "Diseño con tu marca"
       ]
     }
   ],
@@ -144,15 +119,15 @@
   "identidad": [
     {
       "titulo": "Misión",
-      "texto": "Hacer visibles las marcas de nuestros clientes con banners, luminarias y letreros bien hechos, para que la gente las vea y las recuerde.",
+      "texto": "Hacer visibles las marcas de nuestros clientes con trabajos bien hechos, para que la gente las vea y las recuerde.",
       "puntos": [],
-      "imagen": "img/fisica/letrero.jpg"
+      "imagen": "img/identidad/mision.jpg"
     },
     {
       "titulo": "Visión",
       "texto": "Ser en La Paz la primera opción de las marcas que quieren hacerse ver.",
       "puntos": [],
-      "imagen": "img/fisica/luminaria.jpg"
+      "imagen": "img/identidad/vision.jpg"
     },
     {
       "titulo": "Objetivos",
@@ -163,11 +138,15 @@
         "Cumplir los plazos acordados",
         "Lograr que tu marca se vea"
       ],
-      "imagen": "img/fisica/banner.jpg"
+      "imagen": "img/identidad/objetivos.jpg"
     }
   ],
   "anios": 14,
   "galeria": [
     "img/portada/impresion.mp4"
-  ]
+  ],
+  "whatsapp2": "",
+  "miniaturas": [],
+  "version": 2,
+  "direccion": "Bajo San Antonio, calle 8 Teniente Andrade N° 722"
 }

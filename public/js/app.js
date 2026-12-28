@@ -37,10 +37,17 @@
     clearTimeout(temporizador);
     temporizador = setTimeout(() => a.classList.remove("ver"), 3500);
   };
+  // Muestra los dos números para que la persona elija
   const abrirWhatsapp = texto => {
-    const numero = (C.whatsapp || "").replace(/\D/g, "");
-    if (!numero) return avisar("WhatsApp aún no está disponible");
-    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    const bonito = n => (n.startsWith("591") ? `+591 ${n.slice(3)}` : `+${n}`);
+    const botones = [C.whatsapp, C.whatsapp2].map((valor, i) => {
+      const n = (valor || "").replace(/\D/g, "");
+      if (!n) return crear("span", { className: "btn btn-wsp apagado", textContent: `WhatsApp ${i + 1}: disponible pronto` });
+      return crear("a", { className: "btn btn-wsp", textContent: `WhatsApp ${i + 1}: ${bonito(n)}`,
+        href: `https://wa.me/${n}?text=${encodeURIComponent(texto)}`, target: "_blank", rel: "noopener" });
+    });
+    $("#w-lista").replaceChildren(...botones);
+    abrir("m-wsp");
   };
 
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -100,14 +107,27 @@
     }).catch(() => {});
   });
 
-  /* Portada en carrusel: imágenes y videos */
+  /* Portada en carrusel: imagen, collage de miniaturas y videos */
   parte(() => {
-    const rutas = [C.imagenes.hero, ...C.portadas];
+    // El collage va después de la primera imagen, antes de los videos
+    const rutas = [C.imagenes.hero, ...(C.miniaturas.length ? [C.miniaturas] : []), ...C.portadas];
     const caja = $("#diapos"), puntos = $("#puntos");
     caja.replaceChildren();
     const nodos = rutas.map((ruta, i) => {
       let n;
-      if (/\.(mp4|webm)$/.test(ruta)) {
+      if (Array.isArray(ruta)) {
+        n = crear("div", { className: "mosaico" });
+        const columnas = Math.ceil(Math.sqrt(ruta.length * 1.3));
+        n.style.gridTemplateColumns = `repeat(${columnas}, 1fr)`;
+        n.style.gridTemplateRows = `repeat(${Math.ceil(ruta.length / columnas)}, 1fr)`;
+        ruta.forEach((foto, k) => {
+          const b = crear("button", { type: "button" }, crear("img", { src: foto, alt: "" }));
+          b.setAttribute("aria-label", `Ver foto ${k + 1}`);
+          b.style.transitionDelay = `${k * 60}ms`;
+          b.onclick = () => verFotos(ruta, k);
+          n.append(b);
+        });
+      } else if (/\.(mp4|webm)$/.test(ruta)) {
         n = crear("video", { src: ruta, muted: true, playsInline: true, preload: "metadata", controls: quieto });
         if (ruta.startsWith("img/portada/")) n.poster = ruta.replace(/mp4$/, "jpg");
         // Los videos verticales se muestran completos, sin recortarlos
@@ -127,14 +147,19 @@
       $$("button", puntos).forEach((b, k) => b.classList.toggle("ver", k === i));
       if (quieto) return;
       const n = nodos[i];
-      let espera = 5000;
+      let espera = Array.isArray(rutas[i]) ? Math.min(rutas[i].length * 60 + 4500, 9000) : 5000;
       if (n.tagName === "VIDEO") {
         n.currentTime = 0;
         n.play().catch(() => {});
         espera = Math.min(Math.max((n.duration || 8) * 1000, 6000), 15000);
         n.loop = true; // los videos cortos se repiten hasta que pasa la diapositiva
       }
-      if (rutas.length > 1) reloj = setTimeout(() => mostrar((actual + 1) % rutas.length), espera);
+      const seguir = () => {
+        // Se detiene mientras hay una foto abierta
+        if ($("dialog[open]")) reloj = setTimeout(seguir, 1000);
+        else mostrar((actual + 1) % rutas.length);
+      };
+      if (rutas.length > 1) reloj = setTimeout(seguir, espera);
     };
     if (rutas.length > 1) rutas.forEach((_, i) => {
       const p = crear("button", { type: "button" });
@@ -174,28 +199,33 @@
     ob.observe(lista);
   });
 
-  /* Nuestro trabajo: una sola fila de fotos y videos que se desliza */
+  /* Visor de fotos y videos, compartido por el collage y la fila de trabajos */
+  let visibles = [], indice = 0;
+  const pintarVisor = () => {
+    $("#p-medio").replaceChildren(window.MEDIOS.visor(visibles[indice], "Trabajo realizado"));
+    $("#g-ant").hidden = $("#g-sig").hidden = visibles.length < 2;
+  };
+  function verFotos(lista, i) { visibles = lista; indice = i; pintarVisor(); abrir("m-trabajo"); }
   parte(() => {
-    const M = window.MEDIOS, fotos = C.galeria, tira = $("#lista-trabajos");
-    let indice = 0;
-    const pintar = () => {
-      $("#p-medio").replaceChildren(M.visor(fotos[indice], "Trabajo realizado"));
-      $("#g-ant").hidden = $("#g-sig").hidden = fotos.length < 2;
-    };
-    const mover = d => { indice = (indice + d + fotos.length) % fotos.length; pintar(); };
+    const mover = d => { indice = (indice + d + visibles.length) % visibles.length; pintarVisor(); };
     $("#g-ant").onclick = () => mover(-1);
     $("#g-sig").onclick = () => mover(1);
     $("#m-trabajo").addEventListener("close", () => $("#p-medio").replaceChildren());
     $("#p-cotizar").onclick = () => {
-      const enlace = new URL(fotos[indice], location.href).href;
+      const enlace = new URL(visibles[indice], location.href).href;
       cotizar("Otro");
       form.elements.mensaje.value = `Quiero algo así: ${enlace}`;
     };
+  });
+
+  /* Nuestro trabajo: una sola fila de fotos y videos que se desliza */
+  parte(() => {
+    const M = window.MEDIOS, fotos = C.galeria, tira = $("#lista-trabajos");
     fotos.forEach((ruta, i) => {
       const b = crear("button", { type: "button", className: "trabajo" }, M.miniatura(ruta));
       b.setAttribute("aria-label", `Ver trabajo ${i + 1}`);
       if (M.esVideo(ruta)) b.append(crear("u", { textContent: "▶" }));
-      b.onclick = () => { indice = i; pintar(); abrir("m-trabajo"); };
+      b.onclick = () => verFotos(fotos, i);
       tira.append(b);
     });
     const girar = d => {
@@ -275,17 +305,25 @@
   const nombres = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" };
   Object.entries(nombres).forEach(([clave, nombre]) => {
     const url = C.redes[clave];
-    const a = crear("a", { href: url || "#", innerHTML: marca(clave), ariaLabel: nombre });
+    if (!url) return; // solo se muestran las redes que existen
+    const a = crear("a", { href: url, innerHTML: marca(clave), target: "_blank", rel: "noopener" });
     a.setAttribute("aria-label", nombre);
-    if (url) { a.target = "_blank"; a.rel = "noopener"; }
-    else a.onclick = e => { e.preventDefault(); avisar(`${nombre} aún no está disponible`); };
     $("#redes").append(a);
   });
   Object.assign($("#correo"), { textContent: C.correo, href: "mailto:" + C.correo });
-  Object.assign($("#ciudad"), { textContent: C.ciudad, href: C.mapa });
+  Object.assign($("#ciudad"), { textContent: [C.direccion, C.ciudad].filter(Boolean).join(", "), href: C.mapa });
   const flot = $("#wsp-flotante");
   flot.innerHTML = marca("whatsapp");
   flot.onclick = e => { e.preventDefault(); abrirWhatsapp(C.mensajeWhatsapp); };
+  });
+
+  /* Ubicación */
+  parte(() => {
+    const punto = /[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/.exec(C.mapa || "");
+    $("#direccion").textContent = [C.direccion, C.ciudad].filter(Boolean).join(" · ");
+    $("#como-llegar").href = C.mapa;
+    if (punto) $("#mapa-marco").src = `https://maps.google.com/maps?q=${punto[1]},${punto[2]}&z=17&hl=es&output=embed`;
+    else $("#mapa-marco").hidden = true;
   });
 
   /* Formulario */
